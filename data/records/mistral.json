@@ -178,7 +178,7 @@
     "source_url": "https://mistral.ai/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Code model (Codestral 25.08). Price from live mistral.ai/pricing (USD). Date from mistral.ai/news/codestral-25-08 (2025-07-30)."
+    "notes": "Code model (Codestral 25.08). Price from live mistral.ai/pricing (USD). Date from mistral.ai/news/codestral-25-08 (2025-07-30). Deprecated 2026-11-30 and absent from docs.mistral.ai/inference/pricing from then (present in sentinel run 46389609973, 2026-11-30 09:20 UTC; gone in run 46568612138, 2026-12-01 03:27 UTC; the Code models table now has no rows); docs.mistral.ai/models (\"Deprecated & retired models\" table, read 2026-12-02) lists \"Codestral | 25.08 | codestral-2508 codestral-latest | Nov 30, 2026 | Dec 31, 2026 | -\" (deprecation, retirement, no alternative named). Still callable until 2026-12-31; this price is the last one Mistral published and stays open until that retirement."
   },
   {
     "provider": "mistral",
@@ -191,7 +191,8 @@
     "last_validated_at": "2026-06-15",
     "source_url": "https://mistral.ai/pricing",
     "source_kind": "provider_live",
-    "confidence": "verified"
+    "confidence": "verified",
+    "notes": "Deprecated 2026-11-30 and absent from docs.mistral.ai/inference/pricing from then (present in sentinel run 46389609973, 2026-11-30 09:20 UTC; gone in run 46568612138, 2026-12-01 03:27 UTC; the Code models table now has no rows); docs.mistral.ai/models (\"Deprecated & retired models\" table, read 2026-12-02) lists \"Codestral | 25.08 | codestral-2508 codestral-latest | Nov 30, 2026 | Dec 31, 2026 | -\" (deprecation, retirement, no alternative named). Still callable until 2026-12-31; this price is the last one Mistral published and stays open until that retirement."
   },
   {
     "provider": "mistral",
@@ -580,6 +581,6 @@
     "source_url": "https://docs.mistral.ai/inference/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Mistral now publishes a Cached input column on its pricing table (docs.mistral.ai/inference/pricing, Standard tier). First read 2026-10-07, when the sentinel collector was repointed from the retired card layout at mistral.ai/pricing/api/. effective_from is our observation date, not a claimed start date: Mistral does not say when cached-input pricing began."
+    "notes": "Mistral now publishes a Cached input column on its pricing table (docs.mistral.ai/inference/pricing, Standard tier). First read 2026-10-07, when the sentinel collector was repointed from the retired card layout at mistral.ai/pricing/api/. effective_from is our observation date, not a claimed start date: Mistral does not say when cached-input pricing began. Deprecated 2026-11-30 and absent from docs.mistral.ai/inference/pricing from then (present in sentinel run 46389609973, 2026-11-30 09:20 UTC; gone in run 46568612138, 2026-12-01 03:27 UTC); docs.mistral.ai/models (\"Deprecated & retired models\" table, read 2026-12-02) lists \"Codestral | 25.08 | codestral-2508 codestral-latest | Nov 30, 2026 | Dec 31, 2026 | -\" (deprecation, retirement, no alternative named). Still callable until 2026-12-31; this price is the last one Mistral published and stays open until that retirement."
   }
 ]

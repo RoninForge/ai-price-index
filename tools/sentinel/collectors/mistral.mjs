@@ -5,7 +5,7 @@
 // now 301s here.) The page has one <h2> per family, each followed by one table; a family runs until
 // the next <h2>, and its heading text slugged ("Generalist models" -> generalist-models) is its key:
 //     generalist-models         Model | Input | Cached input | Output     (per M tokens; also lists Z.ai GLM)
-//     code-models               Codestral
+//     code-models               no rows since Codestral 25.08 was deprecated (2026-11-30)
 //     ocr-models, audio-models, embedding-models, moderation-and-safety-models, time-series-models
 //                               priced per page / minute / char, free, self-hosted -> skipped
 // Every cell is read by its COLUMN LABEL, never by position, and a header we do not recognise throws.
@@ -63,6 +63,7 @@ const TRACKED = new Set([
 const PAGE_ABSENT = new Map([
 	['mistral-large-3', { retires: '2027-04-30', why: 'deprecated 2026-10-31, replacement Mistral Large 4' }],
 	['mistral-medium-3.5', { retires: '2027-04-30', why: 'deprecated 2026-10-31, replacement Mistral Large 4' }],
+	['codestral-25.08', { retires: '2026-12-31', why: 'deprecated 2026-11-30, no replacement named' }],
 ]);
 
 // Sections that are never per-M-token chat models, with the reason. Any other section is read.
