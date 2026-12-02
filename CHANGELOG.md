@@ -6,6 +6,25 @@ and why is auditable. Hand-maintained for now (the export bot cuts the release t
 every price lives in `data/backfill/<provider>.md` and in each record's `source_url` /
 `last_validated_at`.
 
+## Price changes: Gemini 4 Argon and Carbon doubled, GPT-5.6 Sol promotion ended; Codestral deprecated - 2026-12-02
+
+- `google` gemini-4-argon and gemini-4-carbon: $2.00 / $10.00 / $0.10 cached -> $4.00 / $20.00 /
+  $0.20 from 2026-12-01, the date Google's pricing page announced ("$2.00 through November 30, 2026.
+  $4.00 starting December 1, 2026."). The `announced_change` on the six open rows reached its date and
+  failed scheduled validate run 46799508566; the page read 2026-12-02 shows the new rates with no end
+  date, so the old rows close at 2026-12-01 and new rows open.
+- `openai` gpt-5.6-sol: the August promotional cut ended. All ten open rows move back up: $4 -> $5
+  input, $20 -> $30 output, $0.40 -> $0.50 cached, $5 -> $6.25 30m write, $10 -> $12.50 12h write;
+  long context $8 / $30 / $0.80 / $10 / $20 -> $10 / $45 / $1.00 / $12.50 / $25. The changelog had
+  promised the promo "at least through November 21, 2026" and has no entry for its end. Price-sentinel
+  run 46568612138 (2026-12-01 03:27 UTC) still read the promotional rates; effective_from 2026-12-02 is
+  the pricing page's last-modified stamp (02:25 UTC), inside that window.
+- `mistral` codestral-25.08: left docs.mistral.ai/inference/pricing between sentinel runs 46389609973
+  (2026-11-30) and 46568612138 (2026-12-01), which broke the mistral collector. docs.mistral.ai/models
+  lists it deprecated 2026-11-30, retiring 2026-12-31, no alternative. Rows stay open with a note (still
+  billable); the collector's PAGE_ABSENT map exempts it until 2026-12-31 and fails after, so the rows
+  get closed at retirement.
+
 ## Engine: per-request prompt-length tiers (Claude Haiku 5.5) - 2026-11-17
 
 - New `usdForRequest` / `usdForRequestRaw`: price ONE request and bill it entirely at the `tier2_*`
