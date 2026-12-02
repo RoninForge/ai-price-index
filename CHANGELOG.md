@@ -15,10 +15,11 @@ every price lives in `data/backfill/<provider>.md` and in each record's `source_
   date, so the old rows close at 2026-12-01 and new rows open.
 - `openai` gpt-5.6-sol: the August promotional cut ended. All ten open rows move back up: $4 -> $5
   input, $20 -> $30 output, $0.40 -> $0.50 cached, $5 -> $6.25 30m write, $10 -> $12.50 12h write;
-  long context $8 / $30 / $0.80 / $10 / $20 -> $10 / $45 / $1.00 / $12.50 / $25. The changelog had
-  promised the promo "at least through November 21, 2026" and has no entry for its end. Price-sentinel
-  run 46568612138 (2026-12-01 03:27 UTC) still read the promotional rates; effective_from 2026-12-02 is
-  the pricing page's last-modified stamp (02:25 UTC), inside that window.
+  long context $8 / $30 / $0.80 / $10 / $20 -> $10 / $45 / $1.00 / $12.50 / $25, from 2026-12-01.
+  The pricing page had said "GPT-5.6 Sol's promotional pricing is available until November 30, 2026."
+  (read 2026-11-20); the page itself lagged, with price-sentinel run 46568612138 (2026-12-01 03:27 UTC)
+  still reading the promo rates and a last-modified stamp of 2026-12-02 02:25 UTC. The changelog has
+  no entry for the end. (First recorded from 2026-12-02 in #104, corrected to the stated date.)
 - `mistral` codestral-25.08: left docs.mistral.ai/inference/pricing between sentinel runs 46389609973
   (2026-11-30) and 46568612138 (2026-12-01), which broke the mistral collector. docs.mistral.ai/models
   lists it deprecated 2026-11-30, retiring 2026-12-31, no alternative. Rows stay open with a note (still
