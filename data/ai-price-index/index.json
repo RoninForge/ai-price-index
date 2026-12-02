@@ -409,8 +409,8 @@
     {
       "id": "gemini-2.5-flash",
       "provider": "google",
-      "file": "models/google/gemini-2.5-flash.v3cb246ed.json",
-      "latestRev": "3cb246ed"
+      "file": "models/google/gemini-2.5-flash.vf4786d5c.json",
+      "latestRev": "f4786d5c"
     },
     {
       "id": "gemini-2.5-flash-lite",
@@ -421,8 +421,8 @@
     {
       "id": "gemini-2.5-pro",
       "provider": "google",
-      "file": "models/google/gemini-2.5-pro.v04228240.json",
-      "latestRev": "04228240"
+      "file": "models/google/gemini-2.5-pro.v2314b02d.json",
+      "latestRev": "2314b02d"
     },
     {
       "id": "gemini-3-flash-preview",
