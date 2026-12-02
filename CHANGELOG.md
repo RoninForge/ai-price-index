@@ -25,6 +25,11 @@ every price lives in `data/backfill/<provider>.md` and in each record's `source_
   lists it deprecated 2026-11-30, retiring 2026-12-31, no alternative. Rows stay open with a note (still
   billable); the collector's PAGE_ABSENT map exempts it until 2026-12-31 and fails after, so the rows
   get closed at retirement.
+- `google` gemini-2.5-pro and gemini-2.5-flash: closed at 2026-12-01, the date Google's release
+  notes give for routing every API request to `gemini-3.8-flash` and `gemini-3.5-flash-lite`
+  respectively, billed at those models' rates. Both rows carried "Re-check on 2026-12-01" in a note
+  only, so validation could not catch them; the pricing page read 2026-12-02 no longer lists either.
+  `gemini-2.5-flash-lite` is not deprecated and stays open.
 
 ## Engine: per-request prompt-length tiers (Claude Haiku 5.5) - 2026-11-17
 

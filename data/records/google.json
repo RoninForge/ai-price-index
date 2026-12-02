@@ -467,12 +467,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 2.5,
     "effective_from": "2026-08-28",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-08-28",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-pro automatically route to gemini-3.8-flash at Gemini 3.8 Flash rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-pro. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.8-flash."
   },
   {
     "provider": "google",
@@ -481,12 +481,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 15,
     "effective_from": "2026-08-28",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-08-28",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-pro automatically route to gemini-3.8-flash at Gemini 3.8 Flash rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-pro. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.8-flash."
   },
   {
     "provider": "google",
@@ -551,12 +551,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 1.25,
     "effective_from": "2026-08-31",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-08-31",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-pro automatically route to gemini-3.8-flash at Gemini 3.8 Flash rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-pro. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.8-flash."
   },
   {
     "provider": "google",
@@ -565,12 +565,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 10,
     "effective_from": "2026-08-31",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-08-31",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-pro automatically route to gemini-3.8-flash at Gemini 3.8 Flash rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-pro. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.8-flash."
   },
   {
     "provider": "google",
@@ -579,12 +579,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.3,
     "effective_from": "2026-08-31",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-08-31",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-flash is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-flash is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-flash automatically route to gemini-3.5-flash-lite at Gemini 3.5 Flash-Lite rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-flash. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.5-flash-lite. gemini-2.5-flash-lite is not deprecated."
   },
   {
     "provider": "google",
@@ -593,12 +593,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 2.5,
     "effective_from": "2026-08-31",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-08-31",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-flash is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-flash is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-flash automatically route to gemini-3.5-flash-lite at Gemini 3.5 Flash-Lite rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-flash. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.5-flash-lite. gemini-2.5-flash-lite is not deprecated."
   },
   {
     "provider": "google",
@@ -813,12 +813,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.125,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-09-09",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-pro automatically route to gemini-3.8-flash at Gemini 3.8 Flash rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-pro. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.8-flash."
   },
   {
     "provider": "google",
@@ -827,12 +827,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.25,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-09-09",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-pro is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.8-flash and are billed at Gemini 3.8 Flash rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-pro automatically route to gemini-3.8-flash at Gemini 3.8 Flash rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-pro. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.8-flash."
   },
   {
     "provider": "google",
@@ -841,12 +841,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.03,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2026-12-01",
     "last_validated_at": "2026-09-09",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-flash is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates. This rate stands until then. Re-check on 2026-12-01."
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Deprecated: Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-11-05) says gemini-2.5-flash is no longer selectable in Google AI Studio and that effective 2026-12-01 all API requests to it automatically route to gemini-3.5-flash-lite and are billed at Gemini 3.5 Flash-Lite rates. Closed at that routing date: the Gemini API release notes for December 1, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 1, 2026, API requests to gemini-2.5-flash automatically route to gemini-3.5-flash-lite at Gemini 3.5 Flash-Lite rates.\" and the pricing page read 2026-12-02 no longer lists gemini-2.5-flash. effective_to is the routing date, not a shutdown date; a request to this id now bills as gemini-3.5-flash-lite. gemini-2.5-flash-lite is not deprecated."
   },
   {
     "provider": "google",
