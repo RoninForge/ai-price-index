@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "dataModified": "2026-11-27",
+  "dataModified": "2026-12-02",
   "license": "CC-BY-4.0",
   "models": [
     {
@@ -475,14 +475,14 @@
     {
       "id": "gemini-4-argon",
       "provider": "google",
-      "file": "models/google/gemini-4-argon.v2745c446.json",
-      "latestRev": "2745c446"
+      "file": "models/google/gemini-4-argon.vfcb5e1ff.json",
+      "latestRev": "fcb5e1ff"
     },
     {
       "id": "gemini-4-carbon",
       "provider": "google",
-      "file": "models/google/gemini-4-carbon.vb5be107f.json",
-      "latestRev": "b5be107f"
+      "file": "models/google/gemini-4-carbon.va8e94ab6.json",
+      "latestRev": "a8e94ab6"
     },
     {
       "id": "gemini-4-hydrogen",
@@ -757,8 +757,8 @@
     {
       "id": "gpt-5.6-sol",
       "provider": "openai",
-      "file": "models/openai/gpt-5.6-sol.v6768b9f7.json",
-      "latestRev": "6768b9f7"
+      "file": "models/openai/gpt-5.6-sol.vdd7f1da1.json",
+      "latestRev": "dd7f1da1"
     },
     {
       "id": "gpt-5.6-terra",

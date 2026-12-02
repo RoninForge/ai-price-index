@@ -18,6 +18,15 @@
         "last_validated": "2026-08-22",
         "price_usd": 0.4,
         "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 0.5,
+        "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -38,6 +47,15 @@
         "last_validated": "2026-08-22",
         "price_usd": 5,
         "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 6.25,
+        "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -48,6 +66,15 @@
         "from": "2026-10-20",
         "last_validated": "2026-11-09",
         "price_usd": 10,
+        "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 12.5,
         "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
@@ -69,6 +96,15 @@
         "last_validated": "2026-08-22",
         "price_usd": 4,
         "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 5,
+        "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -88,6 +124,15 @@
         "from": "2026-08-22",
         "last_validated": "2026-08-22",
         "price_usd": 20,
+        "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 30,
         "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
@@ -109,6 +154,15 @@
         "last_validated": "2026-08-22",
         "price_usd": 0.8,
         "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 1,
+        "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -129,6 +183,15 @@
         "last_validated": "2026-08-22",
         "price_usd": 10,
         "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 12.5,
+        "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -139,6 +202,15 @@
         "from": "2026-10-20",
         "last_validated": "2026-11-09",
         "price_usd": 20,
+        "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 25,
         "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
@@ -160,6 +232,15 @@
         "last_validated": "2026-08-22",
         "price_usd": 8,
         "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 10,
+        "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -179,6 +260,15 @@
         "from": "2026-08-22",
         "last_validated": "2026-08-22",
         "price_usd": 30,
+        "src": "https://developers.openai.com/api/docs/pricing",
+        "to": "2026-12-02",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-12-02",
+        "last_validated": "2026-12-02",
+        "price_usd": 45,
         "src": "https://developers.openai.com/api/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
