@@ -757,8 +757,8 @@
     {
       "id": "gpt-5.6-sol",
       "provider": "openai",
-      "file": "models/openai/gpt-5.6-sol.vdd7f1da1.json",
-      "latestRev": "dd7f1da1"
+      "file": "models/openai/gpt-5.6-sol.v026aa0b4.json",
+      "latestRev": "026aa0b4"
     },
     {
       "id": "gpt-5.6-terra",
