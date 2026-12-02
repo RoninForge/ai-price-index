@@ -89,6 +89,12 @@ const UNTRACKED_RULES = [
 	[(row) => /^(?:Z\.ai |GLM )/.test(row.title), 'Z.ai model resold on the Mistral API; belongs to its own provider'],
 	[(row) => /^DeepSeek /.test(row.title), 'third-party model resold on the Mistral API; belongs to its own provider'],
 	[(row) => /^Classifier API model\b/.test(row.title), 'fine-tuned classifier SKU, not a general chat model'],
+	[
+		(row) => row.title === 'Mistral 7B',
+		'priced $0.25 in / $0.25 out (first flagged by the sentinel 2026-12-02), but docs.mistral.ai/models/mistral-7b lists ' +
+			'no API model id and no release date, and Mistral 7B 0.1 to 0.3 are retired: nothing callable to price. ' +
+			'Track it once Mistral publishes a model id.',
+	],
 ];
 
 let notices = [];
