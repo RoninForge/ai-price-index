@@ -86,7 +86,7 @@ const COLUMNS = {
 // A priced row whose name is not a Mistral model: skipped if a rule matches, else reported via
 // getNotices().
 const UNTRACKED_RULES = [
-	[(row) => /^(?:Z\.ai |GLM )/.test(row.title), 'Z.ai model resold on the Mistral API; belongs to its own provider'],
+	[(row) => /^(?:Z\.ai |GLM[- ])/.test(row.title), 'Z.ai model resold on the Mistral API; belongs to its own provider'],
 	[(row) => /^DeepSeek /.test(row.title), 'third-party model resold on the Mistral API; belongs to its own provider'],
 	[(row) => /^Classifier API model\b/.test(row.title), 'fine-tuned classifier SKU, not a general chat model'],
 	[
