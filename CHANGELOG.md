@@ -6,6 +6,15 @@ and why is auditable. Hand-maintained for now (the export bot cuts the release t
 every price lives in `data/backfill/<provider>.md` and in each record's `source_url` /
 `last_validated_at`.
 
+## New rates: GPT-6 Cyber long-context cache writes - 2026-12-03
+
+- `openai` gpt-6-cyber: `tier2_cache_write` $50 and `tier2_cache_write_12h` $100 per 1M tokens, from
+  2026-12-03. The pricing page's long-context row showed "-" in both write columns on 2026-12-02 and
+  now publishes them; the model page states the same figures. effective_from is the page's
+  last-modified stamp.
+- The mistral collector's Z.ai rule now also matches hyphenated names ("GLM-5.4"), so Z.ai models
+  resold on Mistral's page stay out of the Mistral index as before.
+
 ## Price changes: Gemini 4 Argon and Carbon doubled, GPT-5.6 Sol promotion ended; Codestral deprecated - 2026-12-02
 
 - `google` gemini-4-argon and gemini-4-carbon: $2.00 / $10.00 / $0.10 cached -> $4.00 / $20.00 /
