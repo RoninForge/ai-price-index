@@ -1,5 +1,5 @@
 // tools/sentinel/collectors/amazon.mjs  (MIT)
-// First-party Amazon (Bedrock Nova) price collector.
+// First-party Amazon (Bedrock Nova and Ergo) price collector.
 //
 // Source: the AWS Price List bulk JSON for Amazon Bedrock - machine-readable, no auth, no JS.
 //   https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
@@ -72,13 +72,17 @@ const MODEL_TO_CANONICAL = {
 	'Nova 2.0 Lite': 'nova-2-lite',
 	// Nova 2.0 Pro is a real Bedrock text model not in our index yet -> kept so it surfaces as NEW.
 	'Nova 2.0 Pro': 'nova-2-pro',
+	// Amazon Ergo (open weight, GA 2026-12-01) is billed under the "mantle" usagetype scheme below.
+	'Amazon Ergo 1.0': 'ergo-1.0',
 };
 
 // Allowlist matchers for the canonical on-demand usagetype. The string is the FULL usagetype
 // (e.g. "USE1-Nova2.0Lite-input-tokens-cross-region-global"); we only care about the tail.
 // Exactly two accepted tails per variation: plain on-demand, or the cross-region-global profile.
-const INPUT_RE = /-(?:text-)?input-tokens(?:-cross-region-global)?$/;
-const OUTPUT_RE = /-(?:text-)?output-tokens(?:-cross-region-global)?$/;
+// Ergo's "mantle" SKUs spell the same pair differently: "-mantle-input-tokens-standard" (US CRIS) and
+// "-mantle-input-tokens-global-standard" (Global CRIS); its -batch/-flex/-cache-* tails stay excluded.
+const INPUT_RE = /-(?:(?:text-)?input-tokens(?:-cross-region-global)?|mantle-input-tokens-(?:global-)?standard)$/;
+const OUTPUT_RE = /-(?:(?:text-)?output-tokens(?:-cross-region-global)?|mantle-output-tokens-(?:global-)?standard)$/;
 
 /** Map a usagetype to our variation IFF it is an accepted on-demand base/cross-region SKU, else null. */
 function usageToVariation(usagetype) {

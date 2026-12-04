@@ -189,5 +189,61 @@
     "source_kind": "provider_live",
     "confidence": "verified",
     "notes": "[provenance upgrade] first-party collector confirmed the published price; supersedes the prior inferred/provider_live record. Nova 2.0 Pro. us-east-1, on-demand (cross-region-global profile where AWS publishes one). From the AWS Bedrock Price List API."
+  },
+  {
+    "provider": "amazon",
+    "model_id": "ergo-1.0",
+    "variation": "input",
+    "unit": "usd_per_mtok",
+    "price_usd": 1,
+    "effective_from": "2026-12-01",
+    "effective_to": null,
+    "last_validated_at": "2026-12-04",
+    "source_url": "https://aws.amazon.com/bedrock/pricing/",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "Amazon Ergo 1.0 (amazon.ergo-1.0), an open-weight model, GA on Amazon Bedrock 2026-12-01 per the AWS What's New post \"Amazon Ergo open weight foundation model is now available on Amazon Bedrock\" (Posted on: Dec 1, 2026). Global cross-region inference, Standard tier, the same basis as Nova 2.x. AWS Bedrock Price List API (us-east-1, publicationDate 2026-12-01T17:54:12Z): USE1-amazon.ergo-1.0-mantle-input-tokens-global-standard $0.001 per 1K tokens; the US CRIS SKU is $0.0011. The Bedrock model card (docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) agrees: \"| Global CRIS (Standard tier) | $1.00 | $3.00 | $0.03 | $1.25 |\" and \"| US CRIS (Standard tier) | $1.10 | $3.30 | $0.033 | $1.375 |\", and states Flex and Batch tiers are billed at the same rate."
+  },
+  {
+    "provider": "amazon",
+    "model_id": "ergo-1.0",
+    "variation": "output",
+    "unit": "usd_per_mtok",
+    "price_usd": 3,
+    "effective_from": "2026-12-01",
+    "effective_to": null,
+    "last_validated_at": "2026-12-04",
+    "source_url": "https://aws.amazon.com/bedrock/pricing/",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "Amazon Ergo 1.0, global cross-region inference, Standard tier. AWS Bedrock Price List API (us-east-1): USE1-amazon.ergo-1.0-mantle-output-tokens-global-standard $0.003 per 1K tokens (US CRIS $0.0033). Bedrock model card: \"| Global CRIS (Standard tier) | $1.00 | $3.00 | $0.03 | $1.25 |\". GA 2026-12-01 per the AWS What's New post."
+  },
+  {
+    "provider": "amazon",
+    "model_id": "ergo-1.0",
+    "variation": "cache_read",
+    "unit": "usd_per_mtok",
+    "price_usd": 0.03,
+    "effective_from": "2026-12-01",
+    "effective_to": null,
+    "last_validated_at": "2026-12-04",
+    "source_url": "https://aws.amazon.com/bedrock/pricing/",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "Amazon Ergo 1.0, global cross-region inference, Standard tier. AWS Bedrock Price List API (us-east-1): USE1-amazon.ergo-1.0-mantle-cache-read-tokens-global-standard $0.00003 per 1K tokens (US CRIS $0.000033). Bedrock model card: \"| Global CRIS (Standard tier) | $1.00 | $3.00 | $0.03 | $1.25 |\" (Input, Output, Cache read, Cache write (TTL 30 mins)). GA 2026-12-01 per the AWS What's New post."
+  },
+  {
+    "provider": "amazon",
+    "model_id": "ergo-1.0",
+    "variation": "cache_write",
+    "unit": "usd_per_mtok",
+    "price_usd": 1.25,
+    "effective_from": "2026-12-01",
+    "effective_to": null,
+    "last_validated_at": "2026-12-04",
+    "source_url": "https://aws.amazon.com/bedrock/pricing/",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "Amazon Ergo 1.0 cache write with a 30-minute TTL, global cross-region inference, Standard tier. AWS Bedrock Price List API (us-east-1): USE1-amazon.ergo-1.0-mantle-cache-write-tokens-30m-global-standard $0.00125 per 1K tokens (US CRIS $0.001375). Bedrock model card: \"| Global CRIS (Standard tier) | $1.00 | $3.00 | $0.03 | $1.25 |\" (Input, Output, Cache read, Cache write (TTL 30 mins)). GA 2026-12-01 per the AWS What's New post."
   }
 ]
