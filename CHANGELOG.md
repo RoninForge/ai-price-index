@@ -6,6 +6,15 @@ and why is auditable. Hand-maintained for now (the export bot cuts the release t
 every price lives in `data/backfill/<provider>.md` and in each record's `source_url` /
 `last_validated_at`.
 
+## New model: Amazon Ergo 1.0 - 2026-12-04
+
+- `amazon` ergo-1.0: $1.00 input / $3.00 output / $0.03 cache read / $1.25 30-minute cache write
+  per 1M tokens, Global cross-region inference, Standard tier, effective 2026-12-01 (AWS What's New:
+  "Posted on: Dec 1, 2026"). Read from the AWS Bedrock Price List API and matching the Bedrock model
+  card; the US CRIS rate is 10% higher ($1.10 / $3.30). The sentinel had listed it as detected but
+  awaiting a first-party price because the amazon collector only knew the Nova usagetype scheme; it now
+  also reads Ergo's "mantle" SKUs, so Ergo is price-checked like Nova.
+
 ## New rates: GPT-6 Cyber long-context cache writes - 2026-12-03
 
 - `openai` gpt-6-cyber: `tier2_cache_write` $50 and `tier2_cache_write_12h` $100 per 1M tokens, from
