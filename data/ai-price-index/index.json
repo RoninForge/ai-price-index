@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "dataModified": "2026-12-03",
+  "dataModified": "2026-12-04",
   "license": "CC-BY-4.0",
   "models": [
     {
@@ -122,6 +122,12 @@
       "provider": "alibaba",
       "file": "models/alibaba/qwen4-max.v609bdd64.json",
       "latestRev": "609bdd64"
+    },
+    {
+      "id": "ergo-1.0",
+      "provider": "amazon",
+      "file": "models/amazon/ergo-1.0.v9288da05.json",
+      "latestRev": "9288da05"
     },
     {
       "id": "nova-2-lite",
