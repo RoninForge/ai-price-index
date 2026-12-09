@@ -10,15 +10,20 @@
 //   | Input        | $1.25                         | $0.10                            |
 //   | Output       | $4.25                         | $0.20                            |
 //
-// One table prices several ids, and its two price columns belong to different ids: the sentence says
-// which, e.g. "Models: `muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1` in Standard mode;
-// `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` in Contributor mode." A sentence with
-// no mode ("Model: `muse-wonder-1.0`.") is Standard mode, and its Contributor column must then read
-// "Not available". A Standard-only model priced by request length (Muse Ember) has instead two tier
-// columns, "Up to 200K input tokens (per 1M tokens)" and "Over 200K input tokens (per 1M tokens)"; a
-// request over the threshold is billed at the second column in full, so it maps to tier2_cache_read /
-// tier2_input / tier2_output. Every column is read by its header label; an unknown column, row label or cell
-// throws rather than shifting a price onto the wrong id.
+// One table prices several ids, and its two price columns belong to different ids: the paragraph right
+// above the table says which, e.g. "Models: `muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1` in
+// Standard mode; `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` in Contributor mode." A
+// paragraph with no mode ("Model: `muse-wonder-1.0`.") is Standard mode, and its Contributor column
+// must then read "Not available". A section may hold several tables, one per version (Muse Ember 1.1
+// and 1.0), each named by its own paragraph. A Standard-only model priced by request length (Muse
+// Ember 1.0) has instead two tier columns, "Up to 200K input tokens (per 1M tokens)" and "Over 200K
+// input tokens (per 1M tokens)"; a request over the threshold is billed at the second column in full,
+// so it maps to tier2_cache_read / tier2_input / tier2_output. Every column is read by its header
+// label; an unknown column, row label or cell throws rather than shifting a price onto the wrong id.
+//
+// A launch promotion ("Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until
+// 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply.") prices that id at $0
+// through the stated last day; the table carries the rates that apply afterwards.
 //
 // Muse Image (per image), Muse Voice Transcribe (per hour of audio) and SAM (per image / video
 // frame) share the page but are not per-token; they are KNOWN_UNTRACKED. Every backticked API model
@@ -28,14 +33,14 @@
 // Meta-hosted models only. The Llama records under `meta-llama` are Together AI reference-host
 // history and are not read here.
 
-import { fetchText } from '../lib.mjs';
+import { fetchText, today } from '../lib.mjs';
 
 export const PROVIDER = 'meta';
 const SOURCE_URL = 'https://dev.meta.ai/docs/pricing-rate-limits';
 const FETCH_URL = `${SOURCE_URL}.md`;
 
-// Meta's id -> aliases we carry. OpenRouter lists Muse Wonder as `meta/muse-wonder` and Muse Ember as
-// `meta/muse-ember`.
+// Meta's id -> aliases we carry. OpenRouter lists Muse Wonder as `meta/muse-wonder` and Muse Ember 1.0
+// as `meta/muse-ember`.
 const ID_TO_ALIASES = {
 	'muse-spark-1.1': undefined,
 	'muse-spark-1.2': undefined,
@@ -44,6 +49,7 @@ const ID_TO_ALIASES = {
 	'muse-spark-1.3-contributor': undefined,
 	'muse-wonder-1.0': ['muse-wonder'],
 	'muse-ember-1.0': ['muse-ember'],
+	'muse-ember-1.1': undefined,
 };
 
 // Every id we publish as current; collect() throws if one is not parsed.
@@ -63,6 +69,50 @@ const ROW_TO_VARIATION = {
 };
 
 const API_ID_RE = /`((?:muse|sam)-[a-z0-9][a-z0-9.-]*)`/g;
+
+const MONTHS = [
+	'january',
+	'february',
+	'march',
+	'april',
+	'may',
+	'june',
+	'july',
+	'august',
+	'september',
+	'october',
+	'november',
+	'december',
+];
+const PROMO_RE =
+	/\(`((?:muse|sam)-[a-z0-9][a-z0-9.-]*)`\) is free on Model API from ([A-Za-z]+) (\d{1,2}) until [^.]*? on ([A-Za-z]+) (\d{1,2}), (\d{4})\./g;
+
+function isoDate(year, monthName, day, where) {
+	const m = MONTHS.indexOf(monthName.toLowerCase());
+	if (m < 0) throw new Error(`meta collector: unreadable month "${monthName}" in ${where}. Refusing to guess.`);
+	return `${year}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+/** Free-launch promotions on the page: id -> { from, through } (inclusive ISO dates). */
+function parsePromos(text) {
+	const promos = new Map();
+	for (const m of text.matchAll(PROMO_RE)) {
+		const [, id, fromMonth, fromDay, toMonth, toDay, year] = m;
+		const through = isoDate(Number(year), toMonth, Number(toDay), `the "${id}" promotion`);
+		const fromYear = MONTHS.indexOf(fromMonth.toLowerCase()) > MONTHS.indexOf(toMonth.toLowerCase()) ? Number(year) - 1 : Number(year);
+		const from = isoDate(fromYear, fromMonth, Number(fromDay), `the "${id}" promotion`);
+		if (promos.has(id)) throw new Error(`meta collector: "${id}" has two free promotions on the page.`);
+		promos.set(id, { from, through });
+	}
+	const freeMentions = (text.match(/\bis free on Model API\b/gi) || []).length;
+	if (freeMentions !== promos.size)
+		throw new Error(
+			`meta collector: the page says "is free on Model API" ${freeMentions} time(s) but ${promos.size} ` +
+				'promotion(s) parsed. A free period this collector cannot date would publish list rates for a model ' +
+				'that costs $0. Refusing to guess.'
+		);
+	return promos;
+}
 
 let notices = [];
 
@@ -105,10 +155,16 @@ function idsByMode(sentence, section) {
 	return out;
 }
 
-function parseSection(name, body) {
-	const lines = body.split('\n');
-	const tableStart = lines.findIndex((l) => l.trim().startsWith('|'));
-	if (tableStart < 0) return null;
+/** Paragraph immediately above line `idx`, skipping blank lines; stops at a blank line or heading. */
+function paragraphAbove(lines, idx) {
+	let i = idx - 1;
+	while (i >= 0 && !lines[i].trim()) i--;
+	const out = [];
+	for (; i >= 0 && lines[i].trim() && !lines[i].trim().startsWith('#'); i--) out.unshift(lines[i].trim());
+	return out.join(' ');
+}
+
+function parseTable(name, lines, tableStart) {
 	const header = splitRow(lines[tableStart]).map((c) => c.toLowerCase());
 	if (!header.some((c) => c.includes('per 1m tokens'))) return null;
 
@@ -141,7 +197,7 @@ function parseSection(name, body) {
 		);
 	if (!tiered && !cols.standard) throw new Error(`meta collector: "${name}" table has no Standard mode column.`);
 
-	const ids = idsByMode(lines.slice(0, tableStart).join(' '), name);
+	const ids = idsByMode(paragraphAbove(lines, tableStart), name);
 	if (!ids.standard.length) throw new Error(`meta collector: no Standard-mode model id found for "${name}".`);
 	if (ids.standard.some((id) => id.endsWith('-contributor')))
 		throw new Error(`meta collector: a -contributor id is listed under Standard mode in "${name}".`);
@@ -178,6 +234,18 @@ function parseSection(name, body) {
 	return { ids, prices };
 }
 
+/** Every per-token table in a "### <name>" section. */
+function parseSection(name, body) {
+	const lines = body.split('\n');
+	const tables = [];
+	lines.forEach((l, i) => {
+		if (!l.trim().startsWith('|') || (i > 0 && lines[i - 1].trim().startsWith('|'))) return;
+		const parsed = parseTable(name, lines, i);
+		if (parsed) tables.push(parsed);
+	});
+	return tables;
+}
+
 /**
  * Collect Meta Model API per-token prices.
  * Returns array of { provider, model_id, display_name, aliases?, prices, unit, source_url,
@@ -189,29 +257,38 @@ export async function collect() {
 
 	const sec = md.match(/^## Model pricing\s*$([\s\S]*?)(?=^## )/m);
 	if (!sec) throw new Error('meta collector: "## Model pricing" section not found - structure drift.');
-	// Long-context pricing is read only from a table's tier columns (Muse Ember). The page scopes its
-	// "no long-context premium" statement to the flat-priced lines; if that scope changes, a tier may
-	// exist that no table shows.
-	if (!/no long-context premium on muse wonder and muse spark/i.test(sec[1]))
+	// Long-context pricing is read only from a table's tier columns (Muse Ember 1.0). The page scopes
+	// its "no long-context premium" statement to the flat-priced lines; if that scope changes, a tier
+	// may exist that no table shows.
+	if (!/no long-context premium on muse wonder, muse spark, and muse ember 1\.1/i.test(sec[1]))
 		throw new Error(
-			'meta collector: the page no longer states "No long-context premium on Muse Wonder and Muse Spark". ' +
-				'A long-context tier may now exist that this collector does not read. Human review required.'
+			'meta collector: the page no longer states "No long-context premium on Muse Wonder, Muse Spark, and ' +
+				'Muse Ember 1.1". A long-context tier may now exist that this collector does not read. Human review required.'
 		);
+	const promos = parsePromos(sec[1]);
+	const now = today();
 
 	const byModel = new Map();
 	for (const part of sec[1].split(/^### /m).slice(1)) {
 		const nl = part.indexOf('\n');
 		const name = part.slice(0, nl).trim();
-		const parsed = parseSection(name, part.slice(nl + 1));
-		if (!parsed) continue;
-		for (const mode of ['standard', 'contributor']) {
-			for (const id of parsed.ids[mode]) {
-				if (byModel.has(id)) throw new Error(`meta collector: "${id}" is priced twice on the page.`);
-				byModel.set(id, { display: `${name} (${id})`, prices: { ...parsed.prices[mode] } });
+		for (const parsed of parseSection(name, part.slice(nl + 1))) {
+			for (const mode of ['standard', 'contributor']) {
+				for (const id of parsed.ids[mode]) {
+					if (byModel.has(id)) throw new Error(`meta collector: "${id}" is priced twice on the page.`);
+					const promo = promos.get(id);
+					const free = promo && promo.from <= now && now <= promo.through;
+					const prices = Object.fromEntries(
+						Object.entries(parsed.prices[mode]).map(([v, p]) => [v, free ? 0 : p])
+					);
+					byModel.set(id, { display: `${name} (${id})`, prices });
+				}
 			}
 		}
 	}
 	if (!byModel.size) throw new Error('meta collector: found "## Model pricing" but parsed zero per-token models.');
+	for (const id of promos.keys())
+		if (!byModel.has(id)) throw new Error(`meta collector: free promotion names "${id}", which no table prices.`);
 
 	const pageIds = new Set([...md.matchAll(API_ID_RE)].map((m) => m[1]));
 	for (const id of new Set([...byModel.keys(), ...pageIds])) {

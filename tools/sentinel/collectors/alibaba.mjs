@@ -77,9 +77,9 @@ const SOURCE_URL = 'https://www.alibabacloud.com/help/en/model-studio/model-pric
 // this throws instead of quietly publishing stale arithmetic.
 //
 // THE NAMED EXCEPTIONS ARE NOT DERIVABLE AND WE DO NOT GUESS THEM. The doc says the explicit cache
-// hit price for qwen3.8-max, qwen3.8-max-0902, qwen3.8-flash and qwen3.8-2.4t-a95b "is not 10% of the
-// standard input token price. For specific pricing, see the Model Studio console." The console is
-// authenticated, so those rates are simply not public. They get NO record and a standing notice, so
+// prices of qwen4-max, qwen4-35b-a3b, qwen3.8-max, qwen3.8-max-0902, qwen3.8-flash and qwen3.8-2.4t-a95b
+// "do not follow the general ratios above. For specific prices, see the Bailian console." The console
+// is authenticated, so those rates are simply not public. They get NO record and a standing notice, so
 // the gap stays visible rather than being papered over with a number the vendor contradicts.
 const CACHE_NODE_ID = '2862577';
 const CACHE_API = `https://www.alibabacloud.com/help/json/document_detail.json?nodeId=${CACHE_NODE_ID}&website=intl&language=en`;
@@ -87,17 +87,18 @@ const CACHE_SOURCE_URL = 'https://www.alibabacloud.com/help/en/model-studio/cont
 
 // Sentences that carry the multipliers. Each MUST match or the collector throws.
 const MULT_PATTERNS = {
-	cache_read: /cache hits are typically billed at only (\d+(?:\.\d+)?)% of that price/i,
-	cache_write: /Content used to create a new cache is billed at (\d+(?:\.\d+)?)% of the standard input token price/i,
+	cache_read: /Cache hit\s*:\s*Billed at (\d+(?:\.\d+)?)% of the standard input unit price/i,
+	cache_write: /Newly created cache content is billed at (\d+(?:\.\d+)?)% of the standard input unit price/i,
 };
 // Read for the record notes only: the automatic cache a caller gets without markers.
 const IMPLICIT_PATTERN =
-	/portion of the input served from the cache is typically billed at (\d+(?:\.\d+)?)% of the standard input token price/i;
+	/For the portion that hits the cache, billing is typically at (\d+(?:\.\d+)?)% of the standard unit price of Input Tokens/i;
 // The sentence that names the models whose rate is NOT the published multiplier.
-const EXCEPTION_PATTERN = /The following models do not follow the general ratios above\. For specific pricing, see the Model Studio console\./i;
-// "qwen4-max: Explicit cache write and read prices do not follow ..." (2026-11-16) put a word between the
-// colon and "cache"; the clause admits "The" or "Explicit" there so that sentence still registers.
-const EXCEPTION_CLAUSE = /([a-z][a-z0-9.\-]*(?:(?:,|, and| and)\s+[a-z][a-z0-9.\-]*)*)\s*:\s+(?:(?:The|Explicit)\s+)?cache\b/gi;
+const EXCEPTION_PATTERN =
+	/The Explicit Cache unit prices of the following models do not follow the general ratios above\. For specific prices, see the Bailian console\./i;
+// One clause per exception group, e.g. "qwen4-max, qwen4-35b-a3b: The Explicit Cache creation and hit
+// prices ..." or "qwen3.8-flash: The cache creation price ...": up to two words between colon and "cache".
+const EXCEPTION_CLAUSE = /([a-z][a-z0-9.\-]*(?:(?:,|, and| and)\s+[a-z][a-z0-9.\-]*)*)\s*:\s+(?:(?:The|Explicit)\s+){0,2}cache\b/gi;
 
 // Captioned per-model cache table on the pricing doc (see the header comment). Column label -> variation;
 // an unrecognised label throws rather than shifting the others.
@@ -338,7 +339,7 @@ async function fetchCacheRules() {
 		);
 
 	// International-scope explicit-cache support list.
-	const intl = text.match(/following models are available in the International deployment scope\.(.{0,1400})/i);
+	const intl = text.match(/following models are all within the international deployment scope\.(.{0,1400}?)(?=United States|$)/i);
 	const supported = new Set(
 		((intl && intl[1]) || '').match(/qwen[0-9a-z.\-]+/gi)?.map((x) => x.toLowerCase()) || []
 	);

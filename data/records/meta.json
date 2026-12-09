@@ -361,5 +361,65 @@
       "muse-ember"
     ],
     "notes": "Muse Ember first observed on Meta's first-party pricing page on 2026-11-09: absent at the 2026-11-09 07:31 UTC price-sentinel run (42579926226, meta collector clean) and present by the 22:49 UTC run (42715293583), where the meta collector broke on its new table. effective_from is that first first-party observation date, NOT a stated launch date - the pricing page does not publish one. Meta's pricing page, Muse Ember table (Usage | Up to 200K input tokens (per 1M tokens) | Over 200K input tokens (per 1M tokens)): \"Cached input | $0.004 | $0.012\", \"Input | $0.10 | $0.30\", \"Output | $0.50 | $1.50\", for \"Model: `muse-ember-1.0`, in Standard mode only.\" Muse Ember is priced by request length: the base rows apply to requests with up to 200K input tokens (cached tokens included), the tier2_* rows to requests with more, which Meta bills \"at the long-context rates in full, not only for the tokens past 200K\"."
+  },
+  {
+    "provider": "meta",
+    "model_id": "muse-ember-1.1",
+    "variation": "input",
+    "unit": "usd_per_mtok",
+    "price_usd": 0,
+    "effective_from": "2026-12-08",
+    "effective_to": null,
+    "last_validated_at": "2026-12-09",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "announced_change": {
+      "price_usd": 0.07,
+      "effective_from": "2026-12-16",
+      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "quote": "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. ... Muse Ember 1.1 (`muse-ember-1.1`) rates: ... Input | $0.07"
+    },
+    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0."
+  },
+  {
+    "provider": "meta",
+    "model_id": "muse-ember-1.1",
+    "variation": "output",
+    "unit": "usd_per_mtok",
+    "price_usd": 0,
+    "effective_from": "2026-12-08",
+    "effective_to": null,
+    "last_validated_at": "2026-12-09",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "announced_change": {
+      "price_usd": 0.35,
+      "effective_from": "2026-12-16",
+      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "quote": "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. ... Muse Ember 1.1 (`muse-ember-1.1`) rates: ... Output | $0.35"
+    },
+    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0."
+  },
+  {
+    "provider": "meta",
+    "model_id": "muse-ember-1.1",
+    "variation": "cache_read",
+    "unit": "usd_per_mtok",
+    "price_usd": 0,
+    "effective_from": "2026-12-08",
+    "effective_to": null,
+    "last_validated_at": "2026-12-09",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "announced_change": {
+      "price_usd": 0.002,
+      "effective_from": "2026-12-16",
+      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "quote": "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. ... Muse Ember 1.1 (`muse-ember-1.1`) rates: ... Cached input | $0.002"
+    },
+    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0."
   }
 ]
