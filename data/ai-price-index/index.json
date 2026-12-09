@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "dataModified": "2026-12-04",
+  "dataModified": "2026-12-09",
   "license": "CC-BY-4.0",
   "models": [
     {
@@ -510,6 +510,12 @@
       "aliases": [
         "muse-ember"
       ]
+    },
+    {
+      "id": "muse-ember-1.1",
+      "provider": "meta",
+      "file": "models/meta/muse-ember-1.1.v30923997.json",
+      "latestRev": "30923997"
     },
     {
       "id": "muse-spark-1.1",
