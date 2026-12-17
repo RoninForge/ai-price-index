@@ -12,8 +12,9 @@
 //
 // One table prices several ids, and its two price columns belong to different ids: the paragraph right
 // above the table says which, e.g. "Models: `muse-spark-1.3`, `muse-spark-1.2`, and `muse-spark-1.1` in
-// Standard mode; `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` in Contributor mode." A
-// paragraph with no mode ("Model: `muse-wonder-1.0`.") is Standard mode, and its Contributor column
+// Standard mode; `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` in Contributor mode."
+// Meta removed both -contributor ids from Model API on 2026-12-16 and dropped the Contributor column;
+// the parser still reads it if it returns. A paragraph with no mode ("Model: `muse-wonder-1.0`.") is Standard mode, and its Contributor column
 // must then read "Not available". A section may hold several tables, one per version (Muse Ember 1.1
 // and 1.0), each named by its own paragraph. A Standard-only model priced by request length (Muse
 // Ember 1.0) has instead two tier columns, "Up to 200K input tokens (per 1M tokens)" and "Over 200K
@@ -25,7 +26,7 @@
 // 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply.") prices that id at $0
 // through the stated last day; the table carries the rates that apply afterwards.
 //
-// Muse Image (per image), Muse Voice Transcribe (per hour of audio) and SAM (per image / video
+// Muse Image (per image), Muse Video (per second), Muse Voice Transcribe (per hour of audio) and SAM (per image / video
 // frame) share the page but are not per-token; they are KNOWN_UNTRACKED. Every backticked API model
 // id on the page (the rate-limit table lists them all) that is neither tracked nor excluded becomes
 // an untracked_model notice. Muse Spark Open and Muse Glimmer are open weights with no Meta price.
@@ -45,8 +46,6 @@ const ID_TO_ALIASES = {
 	'muse-spark-1.1': undefined,
 	'muse-spark-1.2': undefined,
 	'muse-spark-1.3': undefined,
-	'muse-spark-1.2-contributor': undefined,
-	'muse-spark-1.3-contributor': undefined,
 	'muse-wonder-1.0': ['muse-wonder'],
 	'muse-ember-1.0': ['muse-ember'],
 	'muse-ember-1.1': undefined,
@@ -58,8 +57,12 @@ const TRACKED = new Set(Object.keys(ID_TO_ALIASES));
 // On the page, deliberately untracked, with the reason.
 const KNOWN_UNTRACKED = {
 	'muse-image-1.0': 'billed per generated image ($0.01), not per token',
+	'muse-image-2.0': 'billed per generated image ($0.01), not per token',
+	'muse-video-2.0': 'billed per second of video generated or input ($0.08), not per token',
 	'muse-voice-transcribe-1.0': 'billed per hour of audio processed, not per token',
 	'sam-3.1': 'billed per 1,000 images or video frames segmented, not per token',
+	'muse-spark-1.2-contributor': 'removed from Model API on 2026-12-16; named only in the removal note',
+	'muse-spark-1.3-contributor': 'removed from Model API on 2026-12-16; named only in the removal note',
 };
 
 const ROW_TO_VARIATION = {

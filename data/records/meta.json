@@ -132,12 +132,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.1,
     "effective_from": "2026-08-26",
-    "effective_to": null,
+    "effective_to": "2026-12-16",
     "last_validated_at": "2026-11-09",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta published no dated announcement for this id. The Wayback capture of Meta's pricing page 20260826103112 is the first to list it (\"Contributor tier ... Model: `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id."
+    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta published no dated announcement for this id. The Wayback capture of Meta's pricing page 20260826103112 is the first to list it (\"Contributor tier ... Model: `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id. Removed 2026-12-16. Meta's pricing page, read 2026-12-17: \"The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.\" The Contributor mode column is gone from the Muse Spark table; Contributor mode now exists only inside a Muse Code subscription, which is not per-token priced. effective_to is Meta's stated removal date."
   },
   {
     "provider": "meta",
@@ -146,12 +146,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.2,
     "effective_from": "2026-08-26",
-    "effective_to": null,
+    "effective_to": "2026-12-16",
     "last_validated_at": "2026-11-09",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta published no dated announcement for this id. The Wayback capture of Meta's pricing page 20260826103112 is the first to list it (\"Contributor tier ... Model: `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id."
+    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta published no dated announcement for this id. The Wayback capture of Meta's pricing page 20260826103112 is the first to list it (\"Contributor tier ... Model: `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id. Removed 2026-12-16. Meta's pricing page, read 2026-12-17: \"The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.\" The Contributor mode column is gone from the Muse Spark table; Contributor mode now exists only inside a Muse Code subscription, which is not per-token priced. effective_to is Meta's stated removal date."
   },
   {
     "provider": "meta",
@@ -160,12 +160,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.002,
     "effective_from": "2026-08-26",
-    "effective_to": null,
+    "effective_to": "2026-12-16",
     "last_validated_at": "2026-11-09",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta published no dated announcement for this id. The Wayback capture of Meta's pricing page 20260826103112 is the first to list it (\"Contributor tier ... Model: `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id."
+    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta published no dated announcement for this id. The Wayback capture of Meta's pricing page 20260826103112 is the first to list it (\"Contributor tier ... Model: `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id. Removed 2026-12-16. Meta's pricing page, read 2026-12-17: \"The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.\" The Contributor mode column is gone from the Muse Spark table; Contributor mode now exists only inside a Muse Code subscription, which is not per-token priced. effective_to is Meta's stated removal date."
   },
   {
     "provider": "meta",
@@ -174,12 +174,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.1,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2026-12-16",
     "last_validated_at": "2026-11-09",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta's 2026-09-02 Muse Spark 1.3 announcement does not mention this id. The Wayback capture of Meta's pricing page 20260909002023 is the first to list it (\"Models: `muse-spark-1.3-contributor`, `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id."
+    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta's 2026-09-02 Muse Spark 1.3 announcement does not mention this id. The Wayback capture of Meta's pricing page 20260909002023 is the first to list it (\"Models: `muse-spark-1.3-contributor`, `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id. Removed 2026-12-16. Meta's pricing page, read 2026-12-17: \"The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.\" The Contributor mode column is gone from the Muse Spark table; Contributor mode now exists only inside a Muse Code subscription, which is not per-token priced. effective_to is Meta's stated removal date."
   },
   {
     "provider": "meta",
@@ -188,12 +188,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.2,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2026-12-16",
     "last_validated_at": "2026-11-09",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta's 2026-09-02 Muse Spark 1.3 announcement does not mention this id. The Wayback capture of Meta's pricing page 20260909002023 is the first to list it (\"Models: `muse-spark-1.3-contributor`, `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id."
+    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta's 2026-09-02 Muse Spark 1.3 announcement does not mention this id. The Wayback capture of Meta's pricing page 20260909002023 is the first to list it (\"Models: `muse-spark-1.3-contributor`, `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id. Removed 2026-12-16. Meta's pricing page, read 2026-12-17: \"The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.\" The Contributor mode column is gone from the Muse Spark table; Contributor mode now exists only inside a Muse Code subscription, which is not per-token priced. effective_to is Meta's stated removal date."
   },
   {
     "provider": "meta",
@@ -202,12 +202,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.002,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2026-12-16",
     "last_validated_at": "2026-11-09",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta's 2026-09-02 Muse Spark 1.3 announcement does not mention this id. The Wayback capture of Meta's pricing page 20260909002023 is the first to list it (\"Models: `muse-spark-1.3-contributor`, `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id."
+    "notes": "effective_from is the earliest first-party evidence, NOT a stated launch date: Meta's 2026-09-02 Muse Spark 1.3 announcement does not mention this id. The Wayback capture of Meta's pricing page 20260909002023 is the first to list it (\"Models: `muse-spark-1.3-contributor`, `muse-spark-1.2-contributor`\" at $0.002 cached input / $0.10 input / $0.20 output). Contributor mode: discounted rates \"in exchange for permission to use your content to train future Meta models\" (the prompts, code, files, and context you send, plus the model responses). Meta's pricing page, Muse Spark table: \"Cached input | $0.15 | $0.002\", \"Input | $1.25 | $0.10\", \"Output | $4.25 | $0.20\" (Standard | Contributor columns); called as its own model id. Standard-mode rates for the same model are recorded under the base id. Removed 2026-12-16. Meta's pricing page, read 2026-12-17: \"The Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor`, were removed from Model API and Muse Code pay-as-you-go on December 16, 2026, and requests to them fail.\" The Contributor mode column is gone from the Muse Spark table; Contributor mode now exists only inside a Muse Code subscription, which is not per-token priced. effective_to is Meta's stated removal date."
   },
   {
     "provider": "meta",
@@ -369,18 +369,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 0,
     "effective_from": "2026-12-08",
-    "effective_to": null,
-    "last_validated_at": "2026-12-09",
+    "effective_to": "2026-12-16",
+    "last_validated_at": "2026-12-17",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "announced_change": {
-      "price_usd": 0.07,
-      "effective_from": "2026-12-16",
-      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "quote": "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. ... Muse Ember 1.1 (`muse-ember-1.1`) rates: ... Input | $0.07"
-    },
-    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0."
+    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0. Closed at 2026-12-16 when the free period ended; Meta's pricing page read 2026-12-17 no longer carries the free sentence and lists only the table rates."
+  },
+  {
+    "provider": "meta",
+    "model_id": "muse-ember-1.1",
+    "variation": "input",
+    "unit": "usd_per_mtok",
+    "price_usd": 0.07,
+    "effective_from": "2026-12-16",
+    "effective_to": null,
+    "last_validated_at": "2026-12-17",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "List rate after the launch promotion. Meta's pricing page carried the announcement when first read on 2026-12-09: \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply.\" Read 2026-12-17: the free sentence is gone and the table reads \"Muse Ember 1.1 (`muse-ember-1.1`) rates:\" \"Input | $0.07\" (Usage | Standard mode (per 1M tokens)). effective_from is the day after Meta's stated last free day; the promotion ended 11:59pm PT on 2026-12-15, and dates here are UTC calendar days. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row."
   },
   {
     "provider": "meta",
@@ -389,18 +397,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 0,
     "effective_from": "2026-12-08",
-    "effective_to": null,
-    "last_validated_at": "2026-12-09",
+    "effective_to": "2026-12-16",
+    "last_validated_at": "2026-12-17",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "announced_change": {
-      "price_usd": 0.35,
-      "effective_from": "2026-12-16",
-      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "quote": "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. ... Muse Ember 1.1 (`muse-ember-1.1`) rates: ... Output | $0.35"
-    },
-    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0."
+    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0. Closed at 2026-12-16 when the free period ended; Meta's pricing page read 2026-12-17 no longer carries the free sentence and lists only the table rates."
+  },
+  {
+    "provider": "meta",
+    "model_id": "muse-ember-1.1",
+    "variation": "output",
+    "unit": "usd_per_mtok",
+    "price_usd": 0.35,
+    "effective_from": "2026-12-16",
+    "effective_to": null,
+    "last_validated_at": "2026-12-17",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "List rate after the launch promotion. Meta's pricing page carried the announcement when first read on 2026-12-09: \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply.\" Read 2026-12-17: the free sentence is gone and the table reads \"Muse Ember 1.1 (`muse-ember-1.1`) rates:\" \"Output | $0.35\" (Usage | Standard mode (per 1M tokens)). effective_from is the day after Meta's stated last free day; the promotion ended 11:59pm PT on 2026-12-15, and dates here are UTC calendar days. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row."
   },
   {
     "provider": "meta",
@@ -409,17 +425,25 @@
     "unit": "usd_per_mtok",
     "price_usd": 0,
     "effective_from": "2026-12-08",
-    "effective_to": null,
-    "last_validated_at": "2026-12-09",
+    "effective_to": "2026-12-16",
+    "last_validated_at": "2026-12-17",
     "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "announced_change": {
-      "price_usd": 0.002,
-      "effective_from": "2026-12-16",
-      "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "quote": "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. ... Muse Ember 1.1 (`muse-ember-1.1`) rates: ... Cached input | $0.002"
-    },
-    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0."
+    "notes": "Muse Ember 1.1 launch promotion. Meta's pricing page, Muse Ember section: \"Models: `muse-ember-1.1` and `muse-ember-1.0`, in Standard mode only.\" and \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply. While it's free, `muse-ember-1.1` is rate limited to 150 RPM and 3,000,000 TPM.\" effective_from is Meta's stated start of the free period. The list rate in the table (Usage | Standard mode (per 1M tokens)): \"Cached input | $0.002\", \"Input | $0.07\", \"Output | $0.35\" applies from 2026-12-16 (the promotion ends 11:59pm PT on 2026-12-15) and rides as announced_change. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row, unlike muse-ember-1.0. Closed at 2026-12-16 when the free period ended; Meta's pricing page read 2026-12-17 no longer carries the free sentence and lists only the table rates."
+  },
+  {
+    "provider": "meta",
+    "model_id": "muse-ember-1.1",
+    "variation": "cache_read",
+    "unit": "usd_per_mtok",
+    "price_usd": 0.002,
+    "effective_from": "2026-12-16",
+    "effective_to": null,
+    "last_validated_at": "2026-12-17",
+    "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "List rate after the launch promotion. Meta's pricing page carried the announcement when first read on 2026-12-09: \"Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API from December 8 until 11:59pm Pacific Time on December 15, 2026. After that, the rates below apply.\" Read 2026-12-17: the free sentence is gone and the table reads \"Muse Ember 1.1 (`muse-ember-1.1`) rates:\" \"Cached input | $0.002\" (Usage | Standard mode (per 1M tokens)). effective_from is the day after Meta's stated last free day; the promotion ended 11:59pm PT on 2026-12-15, and dates here are UTC calendar days. \"Muse Ember 1.1 has no long-context rates: it charges the same rate at any context length.\", so there is no tier2 row."
   }
 ]
