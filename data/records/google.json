@@ -883,12 +883,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 4,
     "effective_from": "2026-12-01",
-    "effective_to": null,
+    "effective_to": "2026-12-15",
     "last_validated_at": "2026-12-02",
     "source_url": "https://aistudio.google.com/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "The 2026-12-01 doubling Google announced on its pricing page in October (\"$2.00 through November 30, 2026. $4.00 starting December 1, 2026.\"). Read 2026-12-02: the Paid Tier column now reads \"$4.00\" with no end date. effective_from is the vendor's stated date. Standard paid tier; not available on the Free tier."
+    "notes": "The 2026-12-01 doubling Google announced on its pricing page in October (\"$2.00 through November 30, 2026. $4.00 starting December 1, 2026.\"). Read 2026-12-02: the Paid Tier column now reads \"$4.00\" with no end date. effective_from is the vendor's stated date. Standard paid tier; not available on the Free tier. Deprecated: closed 2026-12-15 at the routing date. The Gemini API release notes for December 15, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates. New projects cannot call `gemini-4-argon`.\" The December 1, 2026 notes first announced it. The pricing page read 2026-12-17 no longer lists gemini-4-argon. effective_to is the routing date, not a shutdown date; a request to this id from an existing project now bills as gemini-4-carbon, at the same $4.00 / $0.20 / $20.00 Standard rates."
   },
   {
     "provider": "google",
@@ -911,12 +911,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 20,
     "effective_from": "2026-12-01",
-    "effective_to": null,
+    "effective_to": "2026-12-15",
     "last_validated_at": "2026-12-02",
     "source_url": "https://aistudio.google.com/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "The 2026-12-01 doubling Google announced on its pricing page in October (\"$10.00 through November 30, 2026. $20.00 starting December 1, 2026.\"). Read 2026-12-02: the Paid Tier column now reads \"$20.00\" (output price including thinking tokens) with no end date. effective_from is the vendor's stated date."
+    "notes": "The 2026-12-01 doubling Google announced on its pricing page in October (\"$10.00 through November 30, 2026. $20.00 starting December 1, 2026.\"). Read 2026-12-02: the Paid Tier column now reads \"$20.00\" (output price including thinking tokens) with no end date. effective_from is the vendor's stated date. Deprecated: closed 2026-12-15 at the routing date. The Gemini API release notes for December 15, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates. New projects cannot call `gemini-4-argon`.\" The December 1, 2026 notes first announced it. The pricing page read 2026-12-17 no longer lists gemini-4-argon. effective_to is the routing date, not a shutdown date; a request to this id from an existing project now bills as gemini-4-carbon, at the same $4.00 / $0.20 / $20.00 Standard rates."
   },
   {
     "provider": "google",
@@ -939,12 +939,12 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.2,
     "effective_from": "2026-12-01",
-    "effective_to": null,
+    "effective_to": "2026-12-15",
     "last_validated_at": "2026-12-02",
     "source_url": "https://aistudio.google.com/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "The 2026-12-01 doubling Google announced on its pricing page in October (\"$0.10 through November 30, 2026. $0.20 starting December 1, 2026.\"). Read 2026-12-02: the context caching price now reads \"$0.20\" with no end date. Implicit caching only (explicit caching is not supported). effective_from is the vendor's stated date."
+    "notes": "The 2026-12-01 doubling Google announced on its pricing page in October (\"$0.10 through November 30, 2026. $0.20 starting December 1, 2026.\"). Read 2026-12-02: the context caching price now reads \"$0.20\" with no end date. Implicit caching only (explicit caching is not supported). effective_from is the vendor's stated date. Deprecated: closed 2026-12-15 at the routing date. The Gemini API release notes for December 15, 2026 (https://aistudio.google.com/docs/changelog) read \"Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates. New projects cannot call `gemini-4-argon`.\" The December 1, 2026 notes first announced it. The pricing page read 2026-12-17 no longer lists gemini-4-argon. effective_to is the routing date, not a shutdown date; a request to this id from an existing project now bills as gemini-4-carbon, at the same $4.00 / $0.20 / $20.00 Standard rates."
   },
   {
     "provider": "google",
@@ -1028,7 +1028,7 @@
     "source_url": "https://aistudio.google.com/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "End of Gemini 4 Carbon's introductory pricing, as Google announced on its pricing page in November (\"$0.10 through November 30, 2026. $0.20 starting December 1, 2026.\"). Read 2026-12-02: the context caching price now reads \"$0.20\" with no end date. Implicit caching only (explicit caching is not supported). effective_from is the vendor's stated date."
+    "notes": "End of Gemini 4 Carbon's introductory pricing, as Google announced on its pricing page in November (\"$0.10 through November 30, 2026. $0.20 starting December 1, 2026.\"). Read 2026-12-02: the context caching price now reads \"$0.20\" with no end date. Implicit caching only (explicit caching is not supported). effective_from is the vendor's stated date. Announced change, not yet effective: the pricing page read 2026-12-17 carries the warning \"Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x).\" The read rate here is already 0.05x input; the cache-write charge is a new variation with no current row, so it is recorded only here until it takes effect. Re-check on 2027-01-12."
   },
   {
     "provider": "google",
@@ -1070,7 +1070,7 @@
     "source_url": "https://aistudio.google.com/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Gemini 4 Hydrogen, GA 2026-11-12 per the Gemini API release notes. Standard paid tier; also free of charge on the Free tier. One rate across its unified 1M-token context window. Implicit caching only (explicit caching is not supported). No dated price change is stated on the pricing page."
+    "notes": "Gemini 4 Hydrogen, GA 2026-11-12 per the Gemini API release notes. Standard paid tier; also free of charge on the Free tier. One rate across its unified 1M-token context window. Implicit caching only (explicit caching is not supported). No dated price change is stated on the pricing page. Announced change, not yet effective: the pricing page read 2026-12-17 carries the warning \"Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x).\" The read rate here is already 0.05x input; the cache-write charge is a new variation with no current row, so it is recorded only here until it takes effect. Re-check on 2027-01-12."
   },
   {
     "provider": "google",
@@ -1112,6 +1112,6 @@
     "source_url": "https://aistudio.google.com/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Gemini 4 Neon, GA 2026-11-18 per the Gemini API release notes (https://aistudio.google.com/docs/changelog: \"Available on the paid tier at pricing of $3.00 per 1M input tokens and $15.00 per 1M output tokens\"). Standard paid tier: $3 input / $15 output (including thinking tokens) / $0.15 context caching per 1M tokens; not available on the Free tier. One rate across its unified 1M-token context window. Implicit caching only (explicit caching is not supported), so no cache write or storage price is published. Batch and Flex are separate SKUs the index does not track. No dated price change is stated on the pricing page."
+    "notes": "Gemini 4 Neon, GA 2026-11-18 per the Gemini API release notes (https://aistudio.google.com/docs/changelog: \"Available on the paid tier at pricing of $3.00 per 1M input tokens and $15.00 per 1M output tokens\"). Standard paid tier: $3 input / $15 output (including thinking tokens) / $0.15 context caching per 1M tokens; not available on the Free tier. One rate across its unified 1M-token context window. Implicit caching only (explicit caching is not supported), so no cache write or storage price is published. Batch and Flex are separate SKUs the index does not track. No dated price change is stated on the pricing page. Announced change, not yet effective: the pricing page read 2026-12-17 carries the warning \"Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x).\" The read rate here is already 0.05x input; the cache-write charge is a new variation with no current row, so it is recorded only here until it takes effect. Re-check on 2027-01-12."
   }
 ]
