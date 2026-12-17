@@ -481,8 +481,8 @@
     {
       "id": "gemini-4-argon",
       "provider": "google",
-      "file": "models/google/gemini-4-argon.vfcb5e1ff.json",
-      "latestRev": "fcb5e1ff"
+      "file": "models/google/gemini-4-argon.vcfb82c93.json",
+      "latestRev": "cfb82c93"
     },
     {
       "id": "gemini-4-carbon",

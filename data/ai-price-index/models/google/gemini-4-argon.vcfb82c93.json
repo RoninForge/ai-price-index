@@ -18,7 +18,7 @@
         "last_validated": "2026-12-02",
         "price_usd": 0.2,
         "src": "https://aistudio.google.com/docs/pricing",
-        "to": null,
+        "to": "2026-12-15",
         "unit": "usd_per_mtok"
       }
     ],
@@ -38,7 +38,7 @@
         "last_validated": "2026-12-02",
         "price_usd": 4,
         "src": "https://aistudio.google.com/docs/pricing",
-        "to": null,
+        "to": "2026-12-15",
         "unit": "usd_per_mtok"
       }
     ],
@@ -58,7 +58,7 @@
         "last_validated": "2026-12-02",
         "price_usd": 20,
         "src": "https://aistudio.google.com/docs/pricing",
-        "to": null,
+        "to": "2026-12-15",
         "unit": "usd_per_mtok"
       }
     ]
