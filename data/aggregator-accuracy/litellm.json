@@ -5,7 +5,7 @@
     {
       "confirmed_litellm_wrong": false,
       "first_detected": "2026-08-17",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "litellm_usd_per_mtok": 1.32,
       "model": "deepseek-v4-pro",
       "our_confidence": "verified",
@@ -19,7 +19,7 @@
     {
       "confirmed_litellm_wrong": false,
       "first_detected": "2026-08-17",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "litellm_usd_per_mtok": 3.96,
       "model": "deepseek-v4-pro",
       "our_confidence": "verified",
@@ -33,7 +33,7 @@
     {
       "confirmed_litellm_wrong": false,
       "first_detected": "2026-09-13",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "litellm_usd_per_mtok": 0.3,
       "model": "deepseek-flash",
       "our_confidence": "verified",
@@ -47,7 +47,7 @@
     {
       "confirmed_litellm_wrong": false,
       "first_detected": "2026-09-13",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "litellm_usd_per_mtok": 1.2,
       "model": "deepseek-flash",
       "our_confidence": "verified",
@@ -55,34 +55,6 @@
       "our_source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
       "our_usd_per_mtok": 0.6,
       "provider": "deepseek",
-      "resolved": null,
-      "variation": "output"
-    },
-    {
-      "confirmed_litellm_wrong": false,
-      "first_detected": "2026-12-16",
-      "last_seen": "2026-12-16",
-      "litellm_usd_per_mtok": 0.07,
-      "model": "muse-ember-1.1",
-      "our_confidence": "verified",
-      "our_last_validated": "2026-12-09",
-      "our_source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "our_usd_per_mtok": 0,
-      "provider": "meta",
-      "resolved": null,
-      "variation": "input"
-    },
-    {
-      "confirmed_litellm_wrong": false,
-      "first_detected": "2026-12-16",
-      "last_seen": "2026-12-16",
-      "litellm_usd_per_mtok": 0.35,
-      "model": "muse-ember-1.1",
-      "our_confidence": "verified",
-      "our_last_validated": "2026-12-09",
-      "our_source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "our_usd_per_mtok": 0,
-      "provider": "meta",
       "resolved": null,
       "variation": "output"
     },
@@ -309,19 +281,47 @@
       "provider": "openai",
       "resolved": "2026-11-20",
       "variation": "output"
+    },
+    {
+      "confirmed_litellm_wrong": false,
+      "first_detected": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "litellm_usd_per_mtok": 0.07,
+      "model": "muse-ember-1.1",
+      "our_confidence": "verified",
+      "our_last_validated": "2026-12-09",
+      "our_source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "our_usd_per_mtok": 0,
+      "provider": "meta",
+      "resolved": "2026-12-17",
+      "variation": "input"
+    },
+    {
+      "confirmed_litellm_wrong": false,
+      "first_detected": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "litellm_usd_per_mtok": 0.35,
+      "model": "muse-ember-1.1",
+      "our_confidence": "verified",
+      "our_last_validated": "2026-12-09",
+      "our_source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "our_usd_per_mtok": 0,
+      "provider": "meta",
+      "resolved": "2026-12-17",
+      "variation": "output"
     }
   ],
   "summary": {
     "confirmed_open_count": 0,
-    "generated": "2026-12-16",
+    "generated": "2026-12-17",
     "oldest_open": {
       "first_detected": "2026-08-17",
       "model": "deepseek-v4-pro",
       "provider": "deepseek",
       "variation": "input"
     },
-    "oldest_open_days": 121,
-    "open_count": 6,
-    "resolved_count": 16
+    "oldest_open_days": 122,
+    "open_count": 4,
+    "resolved_count": 18
   }
 }
