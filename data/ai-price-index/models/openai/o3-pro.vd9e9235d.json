@@ -9,7 +9,7 @@
         "last_validated": "2026-06-17",
         "price_usd": 20,
         "src": "https://developers.openai.com/api/docs/pricing",
-        "to": null,
+        "to": "2026-12-11",
         "unit": "usd_per_mtok"
       }
     ],
@@ -20,7 +20,7 @@
         "last_validated": "2026-06-17",
         "price_usd": 80,
         "src": "https://developers.openai.com/api/docs/pricing",
-        "to": null,
+        "to": "2026-12-11",
         "unit": "usd_per_mtok"
       }
     ]
