@@ -3,14 +3,15 @@
 //
 // Source: https://aistudio.google.com/docs/pricing. On 2026-11-04 ai.google.dev/gemini-api/docs/pricing
 // started 301-ing there, and the new page is client-rendered (zero <table> elements in the HTML).
-// Google publishes the same document as Markdoc at `<page>.md` and lists it in
+// Google publishes the same document as Markdown at `<page>.md` and lists it in
 // aistudio.google.com/llms.txt; that copy is what we parse. It is locale-invariant (identical bytes
 // with and without Accept-Language), which retires the old machine-translated-locale retry loop.
 //
-// Shape (verified 2026-11-05): one `## <Model name>  {% id="<api id>" %}` section per model, then an
-// optional `{% callout %}`, then `{% tabs %}` whose first tab is Standard (or a bare `{% table %}`).
-// A table is `* cell` bullets, rows separated by `---`; the first row is the header and the
-// "Paid Tier" column is the one we read. Paid cells are one of:
+// Shape (verified 2026-12-17; it replaced the Markdoc `{% %}` shape verified 2026-11-05): one
+// `## <Model name> {#<api id>}` section per model, then optional `> **Note:**` / `> **Warning:**`
+// blockquote callouts, then one HTML `<table>` per service tier, each preceded by its tab label on its
+// own line (Standard, Batch, Flex, Priority, Contributor). The first table must be Standard. Its first
+// row is the header and the "Paid Tier" column is the one we read. Paid cells are one of:
 //   tiered:     "$2.00, prompts <= 200k tokens  $4.00, prompts > 200k tokens"
 //   flat:       "$0.30 (text / image / video) $1.00 (audio)"   (first $ = text input)
 //   dated:      "$2.00 through November 30, 2026. $4.00 starting December 1, 2026."   (first $ = current)
@@ -20,10 +21,11 @@
 //   Output price             -> output,     tier2_output ditto
 //   Context caching price    -> cache_read, tier2_cache_read ditto, after the per-hour storage clause
 //                               is stripped (that cell carries both)
-// The model id is the section's own `{% id %}`, so a new model arrives under Google's API id.
+// The model id is the section's own `{#id}` anchor, so a new model arrives under Google's API id.
 //
-// Deprecated models are skipped: a caution/warning callout that names a deprecation, between the
-// section heading and its first table, means the model must not be drafted as a NEW current price.
+// Deprecated models are skipped: a `> **Warning:**` or `> **Caution:**` callout that names a deprecation,
+// between the section heading and its first table, means the model must not be drafted as a NEW
+// current price.
 // If the document says "deprecat" but no such callout matches, the marker drifted: THROW.
 // Fail loud on any structural drift rather than report partial coverage as success.
 
@@ -33,7 +35,7 @@ export const PROVIDER = 'google';
 const SOURCE_URL = 'https://aistudio.google.com/docs/pricing';
 const MARKDOC_URL = `${SOURCE_URL}.md`;
 
-// Lower-cased heading -> canonical id, used only when a section carries no `{% id %}`.
+// Lower-cased heading -> canonical id, used only when a section carries no `{#id}` anchor.
 const NAME_TO_CANONICAL = {
 	'gemini 4 argon': 'gemini-4-argon',
 	'gemini 3.8 flash': 'gemini-3.8-flash',
@@ -51,7 +53,9 @@ const NAME_TO_CANONICAL = {
 const TEXT_MODEL_HEADING_RE = /^Gemini [\d.]+ [A-Za-z]+(?:-Lite| Preview| Lite)?$/i;
 const NON_TEXT_RE = /(image|video|tts|live|translate|transcribe|embedding|audio|nano banana|robotics|computer use|guard|omni|🍌)/i;
 
-const CALLOUT_RE = /\{%\s*callout\b[^%]*\btype="(?:warning|caution)"[^%]*%\}([\s\S]*?)\{%\s*\/callout\s*%\}/gi;
+const CALLOUT_RE = /^(> \*\*(?:Warning|Caution):\*\*.*(?:\n>.*)*)/gim;
+const TABLE_RE = /<table>([\s\S]*?)<\/table>/;
+const NON_STANDARD_TAB_RE = /^(batch|flex|priority|contributor)$/i;
 const DEPRECATION_WORDS_RE = /(deprecat|discontinu|retir|shut[\s-]*down|sunset)/i;
 const DEPRECATION_LINK_RE = /\/docs\/deprecations/i;
 
@@ -60,13 +64,13 @@ const IGNORED_ROW_LABEL_RE = /^(grounding with google|used to improve our produc
 
 function cleanCell(s) {
 	return s
-		.replace(/\{%\s*sup\s*%\}[\s\S]*?\{%\s*\/sup\s*%\}/g, ' ')
-		.replace(/\{%[\s\S]*?%\}/g, ' ')
+		.replace(/<[^>]+>/g, ' ')
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.replace(/[*`]/g, '')
 		.replace(/&amp;/g, '&')
 		.replace(/&gt;/g, '>')
 		.replace(/&lt;/g, '<')
+		.replace(/&nbsp;/g, ' ')
 		.replace(/\s+/g, ' ')
 		.trim();
 }
@@ -102,25 +106,16 @@ function sections(md) {
 	const heads = [...md.matchAll(/^## (.*)$/gm)];
 	return heads.map((m, i) => {
 		const raw = m[1];
-		const id = /\{%\s*id="([^"]+)"\s*%\}/.exec(raw)?.[1] ?? null;
+		const id = /\{#([^}\s]+)\}\s*$/.exec(raw)?.[1] ?? null;
 		const end = i + 1 < heads.length ? heads[i + 1].index : md.length;
-		return { title: cleanCell(raw), id, body: md.slice(m.index + m[0].length, end) };
+		return { title: cleanCell(raw.replace(/\{#[^}]*\}\s*$/, '')), id, body: md.slice(m.index + m[0].length, end) };
 	});
 }
 
-/** Rows of a Markdoc table body as arrays of cleaned cells. */
-function tableRows(tableText) {
-	return tableText
-		.split(/^\s*---\s*$/m)
-		.map((chunk) => {
-			const cells = [];
-			for (const line of chunk.split('\n')) {
-				const bullet = /^\s*\* (.*)$/.exec(line);
-				if (bullet) cells.push(bullet[1]);
-				else if (cells.length && line.trim()) cells[cells.length - 1] += ` ${line.trim()}`;
-			}
-			return cells.map(cleanCell);
-		})
+/** Rows of an HTML table as arrays of cleaned cells. */
+function tableRows(tableHtml) {
+	return [...tableHtml.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+		.map((tr) => [...tr[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => cleanCell(c[1])))
 		.filter((cells) => cells.length);
 }
 
@@ -135,7 +130,7 @@ export function parsePricingMarkdoc(md) {
 	const deprecationCallouts = [...md.matchAll(CALLOUT_RE)].filter((m) => isDeprecationCallout(m[1]));
 	if (/deprecat/i.test(md) && deprecationCallouts.length === 0)
 		throw new Error(
-			'google collector: the document mentions deprecation but no deprecation {% callout %} was matched - marker drifted. Refusing to risk emitting a retired model.'
+			'google collector: the document mentions deprecation but no deprecation Warning/Caution callout was matched - marker drifted. Refusing to risk emitting a retired model.'
 		);
 
 	const byModel = new Map();
@@ -149,11 +144,14 @@ export function parsePricingMarkdoc(md) {
 		const canonical = sec.id || NAME_TO_CANONICAL[norm] || slugify(sec.title);
 		if (byModel.has(canonical)) continue;
 
-		const table = /\{%\s*table\s*%\}([\s\S]*?)\{%\s*\/table\s*%\}/.exec(sec.body);
+		const table = TABLE_RE.exec(sec.body);
 		if (!table) continue;
 		sawAnyTable = true;
 
 		const beforeTable = sec.body.slice(0, table.index);
+		const tabLabel = beforeTable.trim().split('\n').at(-1).trim();
+		if (NON_STANDARD_TAB_RE.test(tabLabel))
+			throw new Error(`google collector: ${canonical}'s first table is the "${tabLabel}" tab, not Standard - drift.`);
 		if ([...beforeTable.matchAll(CALLOUT_RE)].some((m) => isDeprecationCallout(m[1]))) {
 			byModel.set(canonical, null);
 			continue;
@@ -200,7 +198,7 @@ export function parsePricingMarkdoc(md) {
 		console.warn(
 			`google collector: unrecognised pricing row label(s), not collected: ${[...unknownRowLabels].map((l) => JSON.stringify(l)).join(', ')}`
 		);
-	if (!sawAnyTable) throw new Error('google collector: no {% table %} under any text-model section - structure drift.');
+	if (!sawAnyTable) throw new Error('google collector: no <table> under any text-model section - structure drift.');
 	if (!sawAnyInputRow)
 		throw new Error('google collector: tables found but no "Input price" row under any model - drift. Refusing to guess.');
 
