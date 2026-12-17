@@ -82,7 +82,6 @@ const TRACKED = new Set([
 	'gpt-4.1',
 	'gpt-4o',
 	'gpt-4o-mini',
-	'gpt-5',
 	'gpt-5.1',
 	'gpt-5.2',
 	'gpt-5.2-pro',
@@ -104,20 +103,22 @@ const TRACKED = new Set([
 	'gpt-6-astra-law',
 	'gpt-6-cyber',
 	'gpt-6-luna',
+	'gpt-6-luna-healthcare',
 	'gpt-6-rosalind',
 	'gpt-6-sol',
 	'gpt-6.1-sol',
 	'gpt-6.1-sol-healthcare',
 	'gpt-6.1-terra',
+	'gpt-6.1-terra-healthcare',
 	'gpt-6.2-astra',
 	'gpt-6.2-astra-healthcare',
 	'gpt-6.2-astra-law',
 	'gpt-6.2-sol',
 	'gpt-6.2-sol-healthcare',
+	'gpt-6.3-astra',
+	'gpt-6.3-astra-healthcare',
 	'gpt-rosalind-discovery',
 	'gpt-rosalind-research',
-	'o3',
-	'o3-pro',
 ]);
 
 // Tracked ids that are legitimately NOT on this page, with the reason. assertCoverage exempts these,
@@ -144,9 +145,6 @@ const KNOWN_UNTRACKED = new Map([
 	['gpt-4o-2024-05-13', 'dated snapshot of a tracked family'],
 	['gpt-4.1-mini', 'current model, not yet in our tracked set'],
 	['gpt-4.1-nano', 'current model, not yet in our tracked set'],
-	['gpt-5-mini', 'current model, not yet in our tracked set'],
-	['gpt-5-nano', 'current model, not yet in our tracked set'],
-	['gpt-5-pro', 'current model, not yet in our tracked set'],
 	// Specialized-models table (see parseSpecializedRows).
 	['chat-latest', 'moving alias for the current ChatGPT model, not a stable priced id'],
 	['gpt-5.5-cyber-preview', 'previous Daybreak Red model, collapsed behind gpt-6-cyber in the Cyber group; retires 2027-02-01'],
@@ -635,14 +633,34 @@ const LONG_CONTEXT_FIELDS = {
 	output: 'tier2_output',
 };
 
+const LONG_CONTEXT_MAP_START = /=\{(?:ultrafast|standard|fast|batch|flex|priority):\{"gpt-/;
+
 /**
- * Read the standard tier's long-context (>272K) rates from the island's JS bundle. The bundle holds
- * them as a minified object literal keyed by tier ({ultrafast:{...},standard:{"gpt-6.1-sol":{input:4,
- * ...}}}); the island shows them only when the Context length toggle is set to Long.
+ * Return the JS that holds the long-context rate map: the island bundle itself, or (since 2026-12-09)
+ * the pricing-data chunk the bundle imports. Only that one named chunk is followed.
+ */
+async function fetchLongContextSource(bundle, bundleUrl) {
+	if (LONG_CONTEXT_MAP_START.test(bundle)) return bundle;
+	const chunk = /from"(\.\/pricing-data\.[\w-]+\.js[^"]*)"/.exec(bundle);
+	if (!chunk)
+		throw new Error(
+			'openai collector: no long-context rate map in the pricing bundle and no pricing-data chunk import - bundle drifted. Refusing to guess.'
+		);
+	return fetchWithRetry(
+		new URL(chunk[1], bundleUrl).href,
+		(js) => LONG_CONTEXT_MAP_START.test(js),
+		'pricing-data chunk carried no long-context rate map'
+	);
+}
+
+/**
+ * Read the standard tier's long-context (>272K) rates from the JS that holds them. It is a minified
+ * object literal keyed by tier ({ultrafast:{...},standard:{"gpt-6.1-sol":{input:4,...}}}); the island
+ * shows it only when the Context length toggle is set to Long.
  * Returns Map(canonical -> { tier2_*: price }).
  */
 function parseLongContextBundle(js) {
-	const start = /=\{(?:ultrafast|standard|fast|batch|flex|priority):\{"gpt-/.exec(js);
+	const start = LONG_CONTEXT_MAP_START.exec(js);
 	if (!start)
 		throw new Error('openai collector: no long-context rate map in the pricing bundle - bundle drifted. Refusing to guess.');
 	let depth = 0;
@@ -803,12 +821,13 @@ export async function collect() {
 	const { props, componentUrl, inner } = standardIsland(rawHtml);
 	if (!componentUrl)
 		throw new Error('openai collector: standard island has no component-url, so its long-context rates cannot be read. Refusing to guess.');
+	const bundleUrl = new URL(componentUrl, SOURCE_URL).href;
 	const bundle = await fetchWithRetry(
-		new URL(componentUrl, SOURCE_URL).href,
+		bundleUrl,
 		(js) => js.includes('longContextRows'),
 		'pricing bundle carried no longContextRows'
 	);
-	const longRows = parseLongContextBundle(bundle);
+	const longRows = parseLongContextBundle(await fetchLongContextSource(bundle, bundleUrl));
 	assertTwelveHourRule(bundle);
 
 	const tableRows = parseRenderedTable(inner);
