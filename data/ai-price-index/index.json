@@ -515,6 +515,12 @@
       "latestRev": "922e96b8"
     },
     {
+      "id": "gemini-helium",
+      "provider": "google",
+      "file": "models/google/gemini-helium.v24c669d5.json",
+      "latestRev": "24c669d5"
+    },
+    {
       "id": "muse-ember-1.0",
       "provider": "meta",
       "file": "models/meta/muse-ember-1.0.va60c4afd.json",
