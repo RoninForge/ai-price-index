@@ -1,0 +1,39 @@
+{
+  "model": "mistral-5-nano",
+  "provider": "mistral",
+  "variations": {
+    "cache_read": [
+      {
+        "confidence": "verified",
+        "from": "2026-12-17",
+        "last_validated": "2026-12-22",
+        "price_usd": 0.0125,
+        "src": "https://docs.mistral.ai/inference/pricing",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "input": [
+      {
+        "confidence": "verified",
+        "from": "2026-12-17",
+        "last_validated": "2026-12-22",
+        "price_usd": 0.105,
+        "src": "https://docs.mistral.ai/inference/pricing",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "output": [
+      {
+        "confidence": "verified",
+        "from": "2026-12-17",
+        "last_validated": "2026-12-22",
+        "price_usd": 0.3,
+        "src": "https://docs.mistral.ai/inference/pricing",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ]
+  }
+}

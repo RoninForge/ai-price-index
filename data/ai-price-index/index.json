@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "dataModified": "2026-12-17",
+  "dataModified": "2026-12-22",
   "license": "CC-BY-4.0",
   "models": [
     {
@@ -307,6 +307,12 @@
       "latestRev": "95bba16d"
     },
     {
+      "id": "claude-opus-5-6",
+      "provider": "anthropic",
+      "file": "models/anthropic/claude-opus-5-6.v4cf61aed.json",
+      "latestRev": "4cf61aed"
+    },
+    {
       "id": "claude-sonnet-4-20250514",
       "provider": "anthropic",
       "file": "models/anthropic/claude-sonnet-4-20250514.v36ca608a.json",
@@ -338,6 +344,12 @@
       "provider": "anthropic",
       "file": "models/anthropic/claude-sonnet-5-5.v9319bed5.json",
       "latestRev": "9319bed5"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "provider": "anthropic",
+      "file": "models/anthropic/claude-sonnet-5-6.v55f05927.json",
+      "latestRev": "55f05927"
     },
     {
       "id": "command-a-plus",
@@ -619,20 +631,32 @@
     {
       "id": "ministral-3-14b",
       "provider": "mistral",
-      "file": "models/mistral/ministral-3-14b.vde7d59a0.json",
-      "latestRev": "de7d59a0"
+      "file": "models/mistral/ministral-3-14b.vad40b2b9.json",
+      "latestRev": "ad40b2b9"
     },
     {
       "id": "ministral-3-3b",
       "provider": "mistral",
-      "file": "models/mistral/ministral-3-3b.v572c51d1.json",
-      "latestRev": "572c51d1"
+      "file": "models/mistral/ministral-3-3b.v6cbc74f5.json",
+      "latestRev": "6cbc74f5"
     },
     {
       "id": "ministral-3-8b",
       "provider": "mistral",
-      "file": "models/mistral/ministral-3-8b.veb7ef80b.json",
-      "latestRev": "eb7ef80b"
+      "file": "models/mistral/ministral-3-8b.v32d14843.json",
+      "latestRev": "32d14843"
+    },
+    {
+      "id": "mistral-5-flash",
+      "provider": "mistral",
+      "file": "models/mistral/mistral-5-flash.va995461a.json",
+      "latestRev": "a995461a"
+    },
+    {
+      "id": "mistral-5-nano",
+      "provider": "mistral",
+      "file": "models/mistral/mistral-5-nano.v8cd5d704.json",
+      "latestRev": "8cd5d704"
     },
     {
       "id": "mistral-large-3",
@@ -655,8 +679,8 @@
     {
       "id": "mistral-small-4",
       "provider": "mistral",
-      "file": "models/mistral/mistral-small-4.v7a1e65c4.json",
-      "latestRev": "7a1e65c4"
+      "file": "models/mistral/mistral-small-4.vfe95d1b5.json",
+      "latestRev": "fe95d1b5"
     },
     {
       "id": "gpt-4",
@@ -869,6 +893,12 @@
       "latestRev": "cab4a08e"
     },
     {
+      "id": "gpt-6.2-cyber",
+      "provider": "openai",
+      "file": "models/openai/gpt-6.2-cyber.vc666e8da.json",
+      "latestRev": "c666e8da"
+    },
+    {
       "id": "gpt-6.2-sol",
       "provider": "openai",
       "file": "models/openai/gpt-6.2-sol.vffce9422.json",
@@ -891,6 +921,12 @@
       "provider": "openai",
       "file": "models/openai/gpt-6.3-astra-healthcare.vd16fc8f8.json",
       "latestRev": "d16fc8f8"
+    },
+    {
+      "id": "gpt-6.3-astra-law",
+      "provider": "openai",
+      "file": "models/openai/gpt-6.3-astra-law.v89da288b.json",
+      "latestRev": "89da288b"
     },
     {
       "id": "gpt-rosalind-discovery",

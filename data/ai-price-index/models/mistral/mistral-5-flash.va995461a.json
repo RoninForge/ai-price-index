@@ -1,13 +1,13 @@
 {
-  "model": "ministral-3-14b",
+  "model": "mistral-5-flash",
   "provider": "mistral",
   "variations": {
     "cache_read": [
       {
         "confidence": "verified",
-        "from": "2026-10-07",
-        "last_validated": "2026-10-07",
-        "price_usd": 0.02,
+        "from": "2026-12-17",
+        "last_validated": "2026-12-22",
+        "price_usd": 0.025,
         "src": "https://docs.mistral.ai/inference/pricing",
         "to": null,
         "unit": "usd_per_mtok"
@@ -16,10 +16,10 @@
     "input": [
       {
         "confidence": "verified",
-        "from": "2025-12-02",
-        "last_validated": "2026-06-15",
-        "price_usd": 0.2,
-        "src": "https://mistral.ai/pricing",
+        "from": "2026-12-17",
+        "last_validated": "2026-12-22",
+        "price_usd": 0.21,
+        "src": "https://docs.mistral.ai/inference/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -27,10 +27,10 @@
     "output": [
       {
         "confidence": "verified",
-        "from": "2025-12-02",
-        "last_validated": "2026-06-15",
-        "price_usd": 0.2,
-        "src": "https://mistral.ai/pricing",
+        "from": "2026-12-17",
+        "last_validated": "2026-12-22",
+        "price_usd": 0.6,
+        "src": "https://docs.mistral.ai/inference/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
