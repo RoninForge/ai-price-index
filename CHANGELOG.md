@@ -17,6 +17,9 @@ every price lives in `data/backfill/<provider>.md` and in each record's `source_
   context $80 / $4 / $100 / $200 / $300, effective 2026-12-21 (API changelog). Restricted access.
 - `openai` gpt-6.3-astra-law: same rates as gpt-6.3-astra, effective 2026-12-22 (first observation; no
   launch date published). Promotional through March 31, 2027, with no later price published.
+- `mistral` mistral-small-4, ministral-3-14b, ministral-3-8b and ministral-3-3b: `cache_read` closed at
+  2026-11-27, when Mistral's pricing page began showing "-" for cached input. Input and output are
+  unchanged and stay open.
 - The openai collector read nothing on 2026-12-21: OpenAI's bundle now writes the 12h cache-write helper
   with destructured arguments. The rule itself is unchanged (input x 2.5) and is still asserted.
 
