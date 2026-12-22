@@ -6,6 +6,15 @@ and why is auditable. Hand-maintained for now (the export bot cuts the release t
 every price lives in `data/backfill/<provider>.md` and in each record's `source_url` /
 `last_validated_at`.
 
+## New model: Gemini Helium - 2026-12-22
+
+- `google` gemini-helium: $1.50 input / $7.50 output / $0.075 cached input per 1M tokens, effective
+  2026-12-18 (Gemini API release notes). Same rates as gemini-4-hydrogen, which it succeeds.
+- Google dropped the version number from its Gemini 4 headings ("Gemini Carbon"), and the google
+  collector required one, so it stopped reading gemini-4-carbon, gemini-4-neon and gemini-4-hydrogen
+  and missed this launch. It now reads both forms and fails when a priced Gemini section matches neither.
+  The three Gemini 4 prices are unchanged.
+
 ## New models: Claude Opus 5.6 and Sonnet 5.6, Mistral 5 Nano and Flash, GPT-6.2 Cyber, GPT-6.3 Astra for Law - 2026-12-22
 
 - `anthropic` claude-opus-5-6: $4 input / $20 output / $0.20 cache read / $5 5m write / $8 1h write;

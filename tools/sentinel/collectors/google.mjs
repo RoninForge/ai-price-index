@@ -49,8 +49,9 @@ const NAME_TO_CANONICAL = {
 	'gemini 2.5 flash-lite': 'gemini-2.5-flash-lite',
 };
 
-// A text chat model worth pricing: any "Gemini <version> <Name>[-Lite| Preview| Lite]".
-const TEXT_MODEL_HEADING_RE = /^Gemini [\d.]+ [A-Za-z]+(?:-Lite| Preview| Lite)?$/i;
+// A text chat model worth pricing: "Gemini [<version>] <Name>[-Lite| Preview| Lite]". Google dropped the
+// version from the Gemini 4 headings ("Gemini Carbon") by 2026-12-22, so the version is optional.
+const TEXT_MODEL_HEADING_RE = /^Gemini (?:[\d.]+ )?[A-Za-z]+(?:-Lite| Preview| Lite)?$/i;
 const NON_TEXT_RE = /(image|video|tts|live|translate|transcribe|embedding|audio|nano banana|robotics|computer use|guard|omni|🍌)/i;
 
 const CALLOUT_RE = /^(> \*\*(?:Warning|Caution):\*\*.*(?:\n>.*)*)/gim;
@@ -123,6 +124,15 @@ function isDeprecationCallout(inner) {
 	return DEPRECATION_WORDS_RE.test(inner) || DEPRECATION_LINK_RE.test(inner);
 }
 
+/** True when the section's first table quotes a dollar figure on both an input and an output row. */
+function isPricedTextSection(body) {
+	const table = TABLE_RE.exec(body);
+	if (!table) return false;
+	const rows = tableRows(table[1]);
+	const priced = (re) => rows.some((cells) => re.test(cells[0] || '') && cells.slice(1).some((c) => allPrices(c).length));
+	return priced(/^input price/i) && priced(/^output price/i);
+}
+
 export function parsePricingMarkdoc(md) {
 	if (!/^# Gemini Developer API pricing/m.test(md))
 		throw new Error('google collector: pricing.md has no "# Gemini Developer API pricing" title - wrong document or drift.');
@@ -137,9 +147,14 @@ export function parsePricingMarkdoc(md) {
 	let sawAnyInputRow = false;
 	let sawAnyTable = false;
 	const unknownRowLabels = new Set();
+	const unmatchedHeadings = [];
 
 	for (const sec of sections(md)) {
-		if (!TEXT_MODEL_HEADING_RE.test(sec.title) || NON_TEXT_RE.test(sec.title)) continue;
+		if (NON_TEXT_RE.test(sec.title)) continue;
+		if (!TEXT_MODEL_HEADING_RE.test(sec.title)) {
+			if (/^Gemini\b/i.test(sec.title) && isPricedTextSection(sec.body)) unmatchedHeadings.push(sec.title);
+			continue;
+		}
 		const norm = sec.title.toLowerCase();
 		const canonical = sec.id || NAME_TO_CANONICAL[norm] || slugify(sec.title);
 		if (byModel.has(canonical)) continue;
@@ -194,6 +209,10 @@ export function parsePricingMarkdoc(md) {
 		byModel.set(canonical, { display: sec.title, known: Boolean(sec.id || NAME_TO_CANONICAL[norm]), prices });
 	}
 
+	if (unmatchedHeadings.length)
+		throw new Error(
+			`google collector: section(s) with input and output prices match no known heading shape: ${unmatchedHeadings.map((h) => JSON.stringify(h)).join(', ')} - drift. Extend TEXT_MODEL_HEADING_RE or NON_TEXT_RE.`
+		);
 	if (unknownRowLabels.size)
 		console.warn(
 			`google collector: unrecognised pricing row label(s), not collected: ${[...unknownRowLabels].map((l) => JSON.stringify(l)).join(', ')}`
