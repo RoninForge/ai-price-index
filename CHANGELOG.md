@@ -6,6 +6,23 @@ and why is auditable. Hand-maintained for now (the export bot cuts the release t
 every price lives in `data/backfill/<provider>.md` and in each record's `source_url` /
 `last_validated_at`.
 
+## New models: Claude Opus 5.6 and Sonnet 5.6, Mistral 5 Nano and Flash, GPT-6.2 Cyber, GPT-6.3 Astra for Law - 2026-12-22
+
+- `anthropic` claude-opus-5-6: $4 input / $20 output / $0.20 cache read / $5 5m write / $8 1h write;
+  claude-sonnet-5-6: $2 / $10 / $0.10 / $2.50 / $4. Both effective 2026-12-21 (release notes). Cache
+  reads are 0.05x input on both, not the usual 0.1x.
+- `mistral` mistral-5-nano: $0.105 input / $0.0125 cached input / $0.30 output; mistral-5-flash: $0.21 /
+  $0.025 / $0.60. Public Preview, effective 2026-12-17 (Mistral changelog).
+- `openai` gpt-6.2-cyber: $40 input / $2 cached / $50 30m write / $100 12h write / $200 output, long
+  context $80 / $4 / $100 / $200 / $300, effective 2026-12-21 (API changelog). Restricted access.
+- `openai` gpt-6.3-astra-law: same rates as gpt-6.3-astra, effective 2026-12-22 (first observation; no
+  launch date published). Promotional through March 31, 2027, with no later price published.
+- `mistral` mistral-small-4, ministral-3-14b, ministral-3-8b and ministral-3-3b: `cache_read` closed at
+  2026-11-27, when Mistral's pricing page began showing "-" for cached input. Input and output are
+  unchanged and stay open.
+- The openai collector read nothing on 2026-12-21: OpenAI's bundle now writes the 12h cache-write helper
+  with destructured arguments. The rule itself is unchanged (input x 2.5) and is still asserted.
+
 ## New model: Amazon Ergo 1.0 - 2026-12-04
 
 - `amazon` ergo-1.0: $1.00 input / $3.00 output / $0.03 cache read / $1.25 30-minute cache write
