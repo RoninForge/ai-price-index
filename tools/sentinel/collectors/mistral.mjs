@@ -27,6 +27,8 @@ const SOURCE_URL = 'https://docs.mistral.ai/inference/pricing';
 // Lower-cased model name (as it appears on the page) -> canonical id we publish under.
 // Unknown names fall through to a slug and surface as NEW.
 const NAME_TO_CANONICAL = {
+	'mistral 5 nano': 'mistral-5-nano',
+	'mistral 5 flash': 'mistral-5-flash',
 	'mistral large 4': 'mistral-large-4',
 	'mistral large 3': 'mistral-large-3',
 	'mistral medium 3.5': 'mistral-medium-3.5',
@@ -43,7 +45,7 @@ const NAME_TO_CANONICAL = {
 
 // A name that looks like a Mistral model, not a third-party or task SKU.
 const NAME_LINE_RE =
-	/^(Mistral (?:Large|Medium|Small)(?: \d[\d.]*)?|Magistral (?:Medium|Small)|Ministral [\dA-Za-z. ()-]+|Devstral(?: Small)?(?: \d)?|Codestral|Pixtral[\w. ]*)$/;
+	/^(Mistral 5 (?:Nano|Flash)|Mistral (?:Large|Medium|Small)(?: \d[\d.]*)?|Magistral (?:Medium|Small)|Ministral [\dA-Za-z. ()-]+|Devstral(?: Small)?(?: \d)?|Codestral|Pixtral[\w. ]*)$/;
 
 // Every id we publish as current; collect() throws if one is not parsed.
 const TRACKED = new Set([
@@ -51,6 +53,8 @@ const TRACKED = new Set([
 	'ministral-3-14b',
 	'ministral-3-3b',
 	'ministral-3-8b',
+	'mistral-5-flash',
+	'mistral-5-nano',
 	'mistral-large-3',
 	'mistral-large-4',
 	'mistral-medium-3.5',

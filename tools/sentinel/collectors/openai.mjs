@@ -113,10 +113,12 @@ const TRACKED = new Set([
 	'gpt-6.2-astra',
 	'gpt-6.2-astra-healthcare',
 	'gpt-6.2-astra-law',
+	'gpt-6.2-cyber',
 	'gpt-6.2-sol',
 	'gpt-6.2-sol-healthcare',
 	'gpt-6.3-astra',
 	'gpt-6.3-astra-healthcare',
+	'gpt-6.3-astra-law',
 	'gpt-rosalind-discovery',
 	'gpt-rosalind-research',
 ]);
@@ -708,12 +710,16 @@ function parseLongContextBundle(js) {
  * multiplier is not TWELVE_HOUR_MULTIPLIER: OpenAI changed how 12h writes are priced.
  */
 function assertTwelveHourRule(js) {
-	const m = /typeof (\w+)\.cacheWrite==`number`&&typeof \1\.input==`number`\?\1\.input\*(\d*\.?\d+)/.exec(js);
-	if (!m)
+	const member = /typeof (\w+)\.cacheWrite==`number`&&typeof \1\.input==`number`\?\1\.input\*(\d*\.?\d+)/.exec(js);
+	// Since 2026-12-21 the helper destructures its argument, so the names must be read from its signature.
+	const destructured =
+		/\{input:(\w+),[^{}]*?\bcacheWrite:(\w+)\}\)\{return\[[^\]]*?typeof \2==`number`&&typeof \1==`number`\?\1\*(\d*\.?\d+)/.exec(js);
+	const multiplier = member?.[2] ?? destructured?.[3];
+	if (multiplier === undefined)
 		throw new Error('openai collector: no 12h cache-write rule (input * n) in the pricing bundle - bundle drifted. Refusing to guess.');
-	if (!nearly(Number(m[2]), TWELVE_HOUR_MULTIPLIER))
+	if (!nearly(Number(multiplier), TWELVE_HOUR_MULTIPLIER))
 		throw new Error(
-			`openai collector: the pricing bundle computes the 12h write as input x ${m[2]}, not x ${TWELVE_HOUR_MULTIPLIER}. ` +
+			`openai collector: the pricing bundle computes the 12h write as input x ${multiplier}, not x ${TWELVE_HOUR_MULTIPLIER}. ` +
 				`OpenAI changed the 12h rule; refusing to guess.`
 		);
 }
