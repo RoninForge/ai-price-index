@@ -8,7 +8,8 @@ build environment, so all prices come from the live first-party docs, source_kin
 | model | input | output | effective_from | confidence | note |
 | --- | --- | --- | --- | --- | --- |
 | grok-4.3 | 1.25 | 2.50 | 2026-05-05 | verified | flagship, 1M ctx; date from the "live on the API" post |
-| grok-4.20-0309-reasoning | 1.25 | 2.50 | 2026-03-09 | inferred | March 2026 release notes + -0309 slug |
+| grok-4.20-0309-reasoning | 2.00 | 6.00 | 2026-03-09 | archived | launch price; -0309 slug, first capture 2026-03-13 |
+| grok-4.20-0309-reasoning | 1.25 | 2.50 | 2026-04-30 | archived | first capture with the lower price; 2026-04-28 still shows 2.00 / 6.00 |
 | grok-build-0.1 | 1.00 | 2.00 | 2026-06-01 | inferred | coding model, early access, 256k ctx |
 
 ## Caveats / gaps
@@ -30,3 +31,7 @@ build environment, so all prices come from the live first-party docs, source_kin
 - https://docs.x.ai/docs/models (and the per-model pages for grok-4.3, grok-4.20-0309-reasoning, grok-build-0.1)
 - https://docs.x.ai/developers/release-notes
 - https://docs.x.ai/developers/migration/may-15-retirement
+- Corrected 2026-12-28 (issue #120): all three grok-4.20-0309 variants launched at 2.00 / 6.00. xAI's
+  docs pages carry prices in an embedded payload (`promptTextTokenPrice`, in units of 1/10000 USD per
+  MTok) that Wayback does archive. Multi-agent was cut later than the other two: still 2.00 / 6.00 on
+  2026-04-30, 1.25 / 2.50 by 2026-05-06.
