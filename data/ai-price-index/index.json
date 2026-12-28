@@ -1003,8 +1003,8 @@
     {
       "id": "grok-4.20-0309-non-reasoning",
       "provider": "xai",
-      "file": "models/xai/grok-4.20-0309-non-reasoning.v82168ce7.json",
-      "latestRev": "82168ce7",
+      "file": "models/xai/grok-4.20-0309-non-reasoning.v25ee4d1f.json",
+      "latestRev": "25ee4d1f",
       "aliases": [
         "grok-4.20-beta-0309-non-reasoning",
         "grok-4.20-beta-latest-non-reasoning",
@@ -1019,8 +1019,8 @@
     {
       "id": "grok-4.20-0309-reasoning",
       "provider": "xai",
-      "file": "models/xai/grok-4.20-0309-reasoning.vfa0216bc.json",
-      "latestRev": "fa0216bc",
+      "file": "models/xai/grok-4.20-0309-reasoning.vc9cdd7f3.json",
+      "latestRev": "c9cdd7f3",
       "aliases": [
         "grok-4.20",
         "grok-4.20-0309",
@@ -1042,8 +1042,8 @@
     {
       "id": "grok-4.20-multi-agent-0309",
       "provider": "xai",
-      "file": "models/xai/grok-4.20-multi-agent-0309.vcd74b8c3.json",
-      "latestRev": "cd74b8c3",
+      "file": "models/xai/grok-4.20-multi-agent-0309.v42205c12.json",
+      "latestRev": "42205c12",
       "aliases": [
         "grok-4.20-multi-agent",
         "grok-4.20-multi-agent-beta-0309",

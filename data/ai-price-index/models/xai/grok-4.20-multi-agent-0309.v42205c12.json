@@ -1,0 +1,160 @@
+{
+  "aliases": [
+    "grok-4.20-multi-agent",
+    "grok-4.20-multi-agent-beta-0309",
+    "grok-4.20-multi-agent-beta-latest",
+    "grok-4.20-multi-agent-experimental-beta-0304",
+    "grok-4.20-multi-agent-experimental-beta-latest",
+    "grok-4.20-multi-agent-latest"
+  ],
+  "model": "grok-4.20-multi-agent-0309",
+  "provider": "xai",
+  "variations": {
+    "cache_read": [
+      {
+        "confidence": "archived",
+        "from": "2026-03-24",
+        "last_validated": "2026-05-06",
+        "price_usd": 0.2,
+        "snapshot": "20260506163207",
+        "src": "https://web.archive.org/web/20260506163207/https://docs.x.ai/developers/models",
+        "to": "2026-03-31",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-03-31",
+        "last_validated": "2026-07-27",
+        "price_usd": 0.2,
+        "src": "https://docs.x.ai/developers/models",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "input": [
+      {
+        "confidence": "archived",
+        "from": "2026-03-24",
+        "last_validated": "2026-04-30",
+        "price_usd": 2,
+        "snapshot": "20260430221139",
+        "src": "https://web.archive.org/web/20260430221139/https://docs.x.ai/developers/models/grok-4.20",
+        "to": "2026-05-06",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-05-06",
+        "last_validated": "2026-07-27",
+        "price_usd": 1.25,
+        "src": "https://docs.x.ai/developers/models",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "output": [
+      {
+        "confidence": "archived",
+        "from": "2026-03-24",
+        "last_validated": "2026-04-30",
+        "price_usd": 6,
+        "snapshot": "20260430221139",
+        "src": "https://web.archive.org/web/20260430221139/https://docs.x.ai/developers/models/grok-4.20",
+        "to": "2026-05-06",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-05-06",
+        "last_validated": "2026-07-27",
+        "price_usd": 2.5,
+        "src": "https://docs.x.ai/developers/models",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "tier2_cache_read": [
+      {
+        "confidence": "archived",
+        "from": "2026-03-24",
+        "last_validated": "2026-05-06",
+        "price_usd": 0.4,
+        "snapshot": "20260506163207",
+        "src": "https://web.archive.org/web/20260506163207/https://docs.x.ai/developers/models",
+        "to": "2026-09-03",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-09-03",
+        "last_validated": "2026-09-03",
+        "price_usd": 0.4,
+        "src": "https://docs.x.ai/developers/models",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "tier2_input": [
+      {
+        "confidence": "archived",
+        "from": "2026-03-24",
+        "last_validated": "2026-04-30",
+        "price_usd": 4,
+        "snapshot": "20260430221139",
+        "src": "https://web.archive.org/web/20260430221139/https://docs.x.ai/developers/models/grok-4.20",
+        "to": "2026-05-06",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "archived",
+        "from": "2026-05-06",
+        "last_validated": "2026-05-06",
+        "price_usd": 2.5,
+        "snapshot": "20260506163207",
+        "src": "https://web.archive.org/web/20260506163207/https://docs.x.ai/developers/models",
+        "to": "2026-07-31",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-07-31",
+        "last_validated": "2026-07-31",
+        "price_usd": 2.5,
+        "src": "https://docs.x.ai/developers/models",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ],
+    "tier2_output": [
+      {
+        "confidence": "archived",
+        "from": "2026-03-24",
+        "last_validated": "2026-04-30",
+        "price_usd": 12,
+        "snapshot": "20260430221139",
+        "src": "https://web.archive.org/web/20260430221139/https://docs.x.ai/developers/models/grok-4.20",
+        "to": "2026-05-06",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "archived",
+        "from": "2026-05-06",
+        "last_validated": "2026-05-06",
+        "price_usd": 5,
+        "snapshot": "20260506163207",
+        "src": "https://web.archive.org/web/20260506163207/https://docs.x.ai/developers/models",
+        "to": "2026-07-31",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2026-07-31",
+        "last_validated": "2026-07-31",
+        "price_usd": 5,
+        "src": "https://docs.x.ai/developers/models",
+        "to": null,
+        "unit": "usd_per_mtok"
+      }
+    ]
+  }
+}
