@@ -9,7 +9,7 @@
         "last_validated": "2026-10-07",
         "price_usd": 0.03,
         "src": "https://docs.mistral.ai/inference/pricing",
-        "to": null,
+        "to": "2026-12-31",
         "unit": "usd_per_mtok"
       }
     ],
@@ -20,7 +20,7 @@
         "last_validated": "2026-06-15",
         "price_usd": 0.3,
         "src": "https://mistral.ai/pricing",
-        "to": null,
+        "to": "2026-12-31",
         "unit": "usd_per_mtok"
       }
     ],
@@ -31,7 +31,7 @@
         "last_validated": "2026-06-15",
         "price_usd": 0.9,
         "src": "https://mistral.ai/pricing",
-        "to": null,
+        "to": "2026-12-31",
         "unit": "usd_per_mtok"
       }
     ]

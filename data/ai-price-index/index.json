@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "dataModified": "2026-12-22",
+  "dataModified": "2027-01-02",
   "license": "CC-BY-4.0",
   "models": [
     {
@@ -475,8 +475,8 @@
     {
       "id": "gemini-3.6-flash",
       "provider": "google",
-      "file": "models/google/gemini-3.6-flash.v5638b5bc.json",
-      "latestRev": "5638b5bc"
+      "file": "models/google/gemini-3.6-flash.vaa0c4264.json",
+      "latestRev": "aa0c4264"
     },
     {
       "id": "gemini-3.7-flash",
@@ -487,8 +487,8 @@
     {
       "id": "gemini-3.8-flash",
       "provider": "google",
-      "file": "models/google/gemini-3.8-flash.v079c965b.json",
-      "latestRev": "079c965b"
+      "file": "models/google/gemini-3.8-flash.v1ba62f8d.json",
+      "latestRev": "1ba62f8d"
     },
     {
       "id": "gemini-4-argon",
@@ -607,8 +607,8 @@
     {
       "id": "codestral-25.08",
       "provider": "mistral",
-      "file": "models/mistral/codestral-25.08.v7b8cc85f.json",
-      "latestRev": "7b8cc85f"
+      "file": "models/mistral/codestral-25.08.vdb61413b.json",
+      "latestRev": "db61413b"
     },
     {
       "id": "devstral-2",

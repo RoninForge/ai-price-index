@@ -9,6 +9,15 @@
         "last_validated": "2026-09-09",
         "price_usd": 0.075,
         "src": "https://ai.google.dev/gemini-api/docs/pricing",
+        "to": "2027-01-01",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2027-01-01",
+        "last_validated": "2027-01-02",
+        "price_usd": 0.15,
+        "src": "https://aistudio.google.com/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -20,6 +29,15 @@
         "last_validated": "2026-09-04",
         "price_usd": 0.75,
         "src": "https://ai.google.dev/gemini-api/docs/pricing",
+        "to": "2027-01-01",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2027-01-01",
+        "last_validated": "2027-01-02",
+        "price_usd": 1.5,
+        "src": "https://aistudio.google.com/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
@@ -31,6 +49,15 @@
         "last_validated": "2026-09-04",
         "price_usd": 3.75,
         "src": "https://ai.google.dev/gemini-api/docs/pricing",
+        "to": "2027-01-01",
+        "unit": "usd_per_mtok"
+      },
+      {
+        "confidence": "verified",
+        "from": "2027-01-01",
+        "last_validated": "2027-01-02",
+        "price_usd": 7.5,
+        "src": "https://aistudio.google.com/docs/pricing",
         "to": null,
         "unit": "usd_per_mtok"
       }
