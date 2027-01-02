@@ -371,18 +371,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.75,
     "effective_from": "2026-08-13",
-    "effective_to": null,
+    "effective_to": "2027-01-01",
     "last_validated_at": "2026-08-17",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Promotional pricing. The first-party pricing page states \"$0.75 through December 31, 2026. $1.50 starting January 1, 2027.\" effective_from is the sentinel first-observation date: the 2026-08-12 run still read $1.50, the 2026-08-13 run read $0.75. The scheduled 2027-01-01 reversion is not carried as a record because the schema forbids a future effective_from.",
-    "announced_change": {
-      "price_usd": 1.5,
-      "effective_from": "2027-01-01",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "quote": "$0.75 through December 31, 2026. $1.50 starting January 1, 2027."
-    }
+    "notes": "effective_from is the sentinel first-observation date: the 2026-08-12 run still read the pre-promotion rate, the 2026-08-13 run read this one. Promotional pricing. Google's pricing page stated this rate with its end date: \"$0.75 through December 31, 2026. $1.50 starting January 1, 2027.\" Closed at 2027-01-01, the vendor's stated date for the increase."
+  },
+  {
+    "provider": "google",
+    "model_id": "gemini-3.6-flash",
+    "variation": "input",
+    "unit": "usd_per_mtok",
+    "price_usd": 1.5,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "last_validated_at": "2027-01-02",
+    "source_url": "https://aistudio.google.com/docs/pricing",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "End of the promotional rate Google announced on its pricing page in 2026. Read 2027-01-02: the Paid Tier column still shows both halves, \"$0.75 through December 31, 2026. $1.50 starting January 1, 2027.\" effective_from is the vendor's stated date. Standard paid tier."
   },
   {
     "provider": "google",
@@ -391,18 +399,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 3.75,
     "effective_from": "2026-08-13",
-    "effective_to": null,
+    "effective_to": "2027-01-01",
     "last_validated_at": "2026-08-17",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Promotional pricing. The first-party pricing page states \"$3.75 through December 31, 2026. $7.50 starting January 1, 2027.\" effective_from is the sentinel first-observation date: the 2026-08-12 run still read $7.50, the 2026-08-13 run read $3.75. The scheduled 2027-01-01 reversion is not carried as a record because the schema forbids a future effective_from.",
-    "announced_change": {
-      "price_usd": 7.5,
-      "effective_from": "2027-01-01",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "quote": "$3.75 through December 31, 2026. $7.50 starting January 1, 2027."
-    }
+    "notes": "effective_from is the sentinel first-observation date: the 2026-08-12 run still read the pre-promotion rate, the 2026-08-13 run read this one. Promotional pricing. Google's pricing page stated this rate with its end date: \"$3.75 through December 31, 2026. $7.50 starting January 1, 2027.\" Closed at 2027-01-01, the vendor's stated date for the increase."
+  },
+  {
+    "provider": "google",
+    "model_id": "gemini-3.6-flash",
+    "variation": "output",
+    "unit": "usd_per_mtok",
+    "price_usd": 7.5,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "last_validated_at": "2027-01-02",
+    "source_url": "https://aistudio.google.com/docs/pricing",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "End of the promotional rate Google announced on its pricing page in 2026. Read 2027-01-02: the Paid Tier column still shows both halves, \"$3.75 through December 31, 2026. $7.50 starting January 1, 2027.\" effective_from is the vendor's stated date. Standard paid tier."
   },
   {
     "provider": "google",
@@ -635,18 +651,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.75,
     "effective_from": "2026-09-02",
-    "effective_to": null,
+    "effective_to": "2027-01-01",
     "last_validated_at": "2026-09-04",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Announced increase: Google's pricing page states this rate applies through 2026-12-31 and rises to $1.50 input / $7.50 output on 2027-01-01. The schema cannot yet carry a not-yet-effective interval (effective_from must not be in the future), so that rise is recorded here as prose, not as a price. Re-check on 2027-01-01.",
-    "announced_change": {
-      "price_usd": 1.5,
-      "effective_from": "2027-01-01",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "quote": "$0.75 through December 31, 2026. $1.50 starting January 1, 2027."
-    }
+    "notes": "Promotional pricing. Google's pricing page stated this rate with its end date: \"$0.75 through December 31, 2026. $1.50 starting January 1, 2027.\" Closed at 2027-01-01, the vendor's stated date for the increase."
+  },
+  {
+    "provider": "google",
+    "model_id": "gemini-3.8-flash",
+    "variation": "input",
+    "unit": "usd_per_mtok",
+    "price_usd": 1.5,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "last_validated_at": "2027-01-02",
+    "source_url": "https://aistudio.google.com/docs/pricing",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "End of the promotional rate Google announced on its pricing page in 2026. Read 2027-01-02: the Paid Tier column still shows both halves, \"$0.75 through December 31, 2026. $1.50 starting January 1, 2027.\" effective_from is the vendor's stated date. Standard paid tier."
   },
   {
     "provider": "google",
@@ -655,18 +679,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 3.75,
     "effective_from": "2026-09-02",
-    "effective_to": null,
+    "effective_to": "2027-01-01",
     "last_validated_at": "2026-09-04",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "Announced increase: Google's pricing page states this rate applies through 2026-12-31 and rises to $1.50 input / $7.50 output on 2027-01-01. The schema cannot yet carry a not-yet-effective interval (effective_from must not be in the future), so that rise is recorded here as prose, not as a price. Re-check on 2027-01-01.",
-    "announced_change": {
-      "price_usd": 7.5,
-      "effective_from": "2027-01-01",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "quote": "$3.75 through December 31, 2026. $7.50 starting January 1, 2027."
-    }
+    "notes": "Promotional pricing. Google's pricing page stated this rate with its end date: \"$3.75 through December 31, 2026. $7.50 starting January 1, 2027.\" Closed at 2027-01-01, the vendor's stated date for the increase."
+  },
+  {
+    "provider": "google",
+    "model_id": "gemini-3.8-flash",
+    "variation": "output",
+    "unit": "usd_per_mtok",
+    "price_usd": 7.5,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "last_validated_at": "2027-01-02",
+    "source_url": "https://aistudio.google.com/docs/pricing",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "End of the promotional rate Google announced on its pricing page in 2026. Read 2027-01-02: the Paid Tier column still shows both halves, \"$3.75 through December 31, 2026. $7.50 starting January 1, 2027.\" effective_from is the vendor's stated date. Standard paid tier."
   },
   {
     "provider": "google",
@@ -675,18 +707,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.075,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2027-01-01",
     "last_validated_at": "2026-09-09",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start.",
-    "announced_change": {
-      "price_usd": 0.15,
-      "effective_from": "2027-01-01",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "quote": "$0.075 through December 31, 2026. $0.15 starting January 1, 2027."
-    }
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Promotional pricing. Google's pricing page stated this rate with its end date: \"$0.075 through December 31, 2026. $0.15 starting January 1, 2027.\" Closed at 2027-01-01, the vendor's stated date for the increase."
+  },
+  {
+    "provider": "google",
+    "model_id": "gemini-3.8-flash",
+    "variation": "cache_read",
+    "unit": "usd_per_mtok",
+    "price_usd": 0.15,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "last_validated_at": "2027-01-02",
+    "source_url": "https://aistudio.google.com/docs/pricing",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "End of the promotional rate Google announced on its pricing page in 2026. Read 2027-01-02: the Paid Tier column still shows both halves, \"$0.075 through December 31, 2026. $0.15 starting January 1, 2027.\" effective_from is the vendor's stated date. Standard paid tier."
   },
   {
     "provider": "google",
@@ -709,18 +749,26 @@
     "unit": "usd_per_mtok",
     "price_usd": 0.075,
     "effective_from": "2026-09-09",
-    "effective_to": null,
+    "effective_to": "2027-01-01",
     "last_validated_at": "2026-09-09",
     "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
     "source_kind": "provider_live",
     "confidence": "verified",
-    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start.",
-    "announced_change": {
-      "price_usd": 0.15,
-      "effective_from": "2027-01-01",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "quote": "$0.075 through December 31, 2026. $0.15 starting January 1, 2027."
-    }
+    "notes": "[missing variation] Added by the sentinel's missing-variation pass: the provider publishes this rate alongside the input/output prices we already track, but we carried no row for it. effective_from is the OBSERVATION date, NOT a known change date - the rate is very likely older, and no dated first-party evidence exists for an earlier start. Promotional pricing. Google's pricing page stated this rate with its end date: \"$0.075 through December 31, 2026. $0.15 starting January 1, 2027.\" Closed at 2027-01-01, the vendor's stated date for the increase."
+  },
+  {
+    "provider": "google",
+    "model_id": "gemini-3.6-flash",
+    "variation": "cache_read",
+    "unit": "usd_per_mtok",
+    "price_usd": 0.15,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "last_validated_at": "2027-01-02",
+    "source_url": "https://aistudio.google.com/docs/pricing",
+    "source_kind": "provider_live",
+    "confidence": "verified",
+    "notes": "End of the promotional rate Google announced on its pricing page in 2026. Read 2027-01-02: the Paid Tier column still shows both halves, \"$0.075 through December 31, 2026. $0.15 starting January 1, 2027.\" effective_from is the vendor's stated date. Standard paid tier."
   },
   {
     "provider": "google",

@@ -64,11 +64,12 @@ const SOURCE_URL = 'https://www.alibabacloud.com/help/en/model-studio/model-pric
 
 // --- Context Cache ------------------------------------------------------------------------------
 // Alibaba does NOT publish a per-model cache price. The model-pricing doc says outright that "the
-// input prices in the tables below do not include cache prices" and points at the Context Cache doc,
-// which prices caching only as MULTIPLIERS of the standard input price:
-//     explicit cache creation = 125% of input, explicit cache hit = 10% of input, implicit hit = 20%.
+// input unit prices in the price tables of this article do not include cache prices", and its opening
+// note prices caching only as MULTIPLIERS of the standard input price:
+//     explicit cache creation = 125% of input, explicit cache hit = 10% of input.
 // So the cache rows we publish are DERIVED, not read, and they carry their own provenance
-// (`inferred`, sourced to the cache doc) via item.variation_provenance. See run.mjs draftRecordsFor.
+// (`inferred`) via item.variation_provenance. See run.mjs draftRecordsFor. The Context Cache doc
+// carries the list of models that support explicit caching.
 //
 // WE PARSE THE MULTIPLIERS OUT OF THE DOC RATHER THAN HARDCODING THEM. A constant would freeze
 // today's rule into the collector and keep deriving from it silently after Alibaba changed it, which
@@ -76,29 +77,27 @@ const SOURCE_URL = 'https://www.alibabacloud.com/help/en/model-studio/model-pric
 // tier2_cache_read, the Fable 5.1 0.025x break of the "universal" 0.1x rule). If the sentence moves,
 // this throws instead of quietly publishing stale arithmetic.
 //
-// THE NAMED EXCEPTIONS ARE NOT DERIVABLE AND WE DO NOT GUESS THEM. The doc says the explicit cache
-// prices of qwen4-max, qwen4-35b-a3b, qwen3.8-max, qwen3.8-max-0902, qwen3.8-flash and qwen3.8-2.4t-a95b
-// "do not follow the general ratios above. For specific prices, see the Bailian console." The console
-// is authenticated, so those rates are simply not public. They get NO record and a standing notice, so
-// the gap stays visible rather than being papered over with a number the vendor contradicts.
+// THE NAMED EXCEPTIONS ARE NOT DERIVABLE AND WE DO NOT GUESS THEM. See CACHE_EXCEPTIONS below. They get
+// no derived record and a standing notice, so the gap stays visible.
 const CACHE_NODE_ID = '2862577';
 const CACHE_API = `https://www.alibabacloud.com/help/json/document_detail.json?nodeId=${CACHE_NODE_ID}&website=intl&language=en`;
 const CACHE_SOURCE_URL = 'https://www.alibabacloud.com/help/en/model-studio/context-cache';
 
-// Sentences that carry the multipliers. Each MUST match or the collector throws.
-const MULT_PATTERNS = {
-	cache_read: /Cache hit\s*:\s*Billed at (\d+(?:\.\d+)?)% of the standard input unit price/i,
-	cache_write: /Newly created cache content is billed at (\d+(?:\.\d+)?)% of the standard input unit price/i,
-};
-// Read for the record notes only: the automatic cache a caller gets without markers.
-const IMPLICIT_PATTERN =
-	/For the portion that hits the cache, billing is typically at (\d+(?:\.\d+)?)% of the standard unit price of Input Tokens/i;
-// The sentence that names the models whose rate is NOT the published multiplier.
-const EXCEPTION_PATTERN =
-	/The Explicit Cache unit prices of the following models do not follow the general ratios above\. For specific prices, see the Bailian console\./i;
-// One clause per exception group, e.g. "qwen4-max, qwen4-35b-a3b: The Explicit Cache creation and hit
-// prices ..." or "qwen3.8-flash: The cache creation price ...": up to two words between colon and "cache".
-const EXCEPTION_CLAUSE = /([a-z][a-z0-9.\-]*(?:(?:,|, and| and)\s+[a-z][a-z0-9.\-]*)*)\s*:\s+(?:(?:The|Explicit)\s+){0,2}cache\b/gi;
+// The sentence that carries the multipliers. It moved from the Context Cache doc to the pricing doc's
+// opening note on 2026-12-31. It MUST match or the collector throws.
+const MULT_PATTERN =
+	/explicit cache creation is billed at (\d+(?:\.\d+)?)% of the standard input unit price, and cache hits are billed at (\d+(?:\.\d+)?)%/i;
+// Models the Context Cache doc named as NOT on the multiplier until its 2026-12-31 rewrite dropped the
+// list. Absence of the list is not evidence they joined the rule, so they stay underived. Before adding
+// an id to TRACKED, check whether Alibaba prices its cache separately and list it here if so.
+const CACHE_EXCEPTIONS = new Set([
+	'qwen4-max',
+	'qwen4-35b-a3b',
+	'qwen3.8-max',
+	'qwen3.8-max-0902',
+	'qwen3.8-flash',
+	'qwen3.8-2.4t-a95b',
+]);
 
 // Captioned per-model cache table on the pricing doc (see the header comment). Column label -> variation;
 // an unrecognised label throws rather than shifting the others.
@@ -288,11 +287,24 @@ export function getNotices() {
  * source_kind, confidence, known_mapping, notes }. Throws on structural drift; reports missing models.
  */
 /**
- * Read the Context Cache doc and return the multipliers, the International-scope explicit-cache
- * support list, and the models the doc declares are NOT on the published multiplier.
- * Throws on any structural drift: a missing multiplier sentence means we cannot derive honestly.
+ * Read the explicit-cache multipliers from the pricing doc and the explicit-cache support list from the
+ * Context Cache doc. Throws on any structural drift: without the multiplier sentence or the list we
+ * cannot derive honestly.
  */
-async function fetchCacheRules() {
+async function fetchCacheRules(pricingContent) {
+	const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+	const m = plain(pricingContent).match(MULT_PATTERN);
+	if (!m)
+		throw new Error(
+			`alibaba collector (cache): could not read the cache multipliers from the pricing doc. The sentence ` +
+				`this collector derives from has moved or been reworded, so every derived cache rate would be ` +
+				`stale arithmetic. Refusing to emit. Re-read ${SOURCE_URL} and ${CACHE_SOURCE_URL}.`
+		);
+	const multipliers = { cache_write: parseFloat(m[1]) / 100, cache_read: parseFloat(m[2]) / 100 };
+	for (const [variation, v] of Object.entries(multipliers))
+		if (!Number.isFinite(v) || v <= 0 || v > 5)
+			throw new Error(`alibaba collector (cache): implausible ${variation} multiplier ${v}.`);
+
 	const doc = await fetchJson(CACHE_API);
 	const content = doc && doc.data && doc.data.content;
 	if (!content || typeof content !== 'string')
@@ -300,55 +312,12 @@ async function fetchCacheRules() {
 			`alibaba collector (cache): content API responded (code=${doc && doc.code}) but carried no doc ` +
 				`body for nodeId ${CACHE_NODE_ID}, so cache rates were NOT checked. See ${CACHE_SOURCE_URL}.`
 		);
-	const text = content.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-
-	const multipliers = {};
-	for (const [variation, re] of Object.entries(MULT_PATTERNS)) {
-		const m = text.match(re);
-		if (!m)
-			throw new Error(
-				`alibaba collector (cache): could not read the ${variation} multiplier from the Context Cache ` +
-					`doc. The sentence this collector derives from has moved or been reworded, so every derived ` +
-					`cache rate would be stale arithmetic. Refusing to emit. Re-read ${CACHE_SOURCE_URL}.`
-			);
-		const pct = parseFloat(m[1]);
-		if (!Number.isFinite(pct) || pct <= 0 || pct > 500)
-			throw new Error(`alibaba collector (cache): implausible ${variation} multiplier ${m[1]}%.`);
-		multipliers[variation] = pct / 100;
-	}
-	const im = text.match(IMPLICIT_PATTERN);
-	const implicitPct = im ? parseFloat(im[1]) : null;
-
-	// Models the doc explicitly removes from the multiplier rule. Collected from every exception
-	// sentence, so a newly-named model drops out of derivation on the next run without a code change.
-	const exceptions = new Set();
-	const head = text.match(EXCEPTION_PATTERN);
-	if (head) {
-		const tail = text.slice(head.index + head[0].length);
-		const end = tail.search(/Cacheable content/i);
-		const block = end >= 0 ? tail.slice(0, end) : tail.slice(0, 1200);
-		for (const m of block.matchAll(EXCEPTION_CLAUSE))
-			for (const id of m[1].match(/qwen[0-9a-z.\-]+|deepseek-[0-9a-z.\-]+|glm-[0-9a-z.\-]+/gi) || [])
-				exceptions.add(id.replace(/[.,]$/, '').toLowerCase());
-	}
-	if (!exceptions.size)
-		throw new Error(
-			'alibaba collector (cache): the Context Cache doc carries no parseable exception list. It has ' +
-				'named per-model exceptions to the multiplier since 2026-09; reading none means the parse ' +
-				'drifted, and deriving for every model would price the exceptions wrong. Refusing to emit.'
-		);
-
-	// International-scope explicit-cache support list.
-	const intl = text.match(/following models are all within the international deployment scope\.(.{0,1400}?)(?=United States|$)/i);
-	const supported = new Set(
-		((intl && intl[1]) || '').match(/qwen[0-9a-z.\-]+/gi)?.map((x) => x.toLowerCase()) || []
-	);
+	const list = plain(content).match(/Model family Model ID (.{0,2500}?)Explicit caching scope and limits/i);
+	const supported = new Set((list ? list[1] : '').match(/qwen[0-9a-z.\-]+/gi)?.map((x) => x.toLowerCase()) || []);
 	if (!supported.size)
-		throw new Error(
-			'alibaba collector (cache): could not read the International-scope explicit-cache model list.'
-		);
+		throw new Error('alibaba collector (cache): could not read the explicit-cache model list.');
 
-	return { multipliers, implicitPct, exceptions, supported };
+	return { multipliers, supported };
 }
 
 export async function collect() {
@@ -441,17 +410,13 @@ export async function collect() {
 		});
 	}
 
-	const cache = await fetchCacheRules();
+	const cache = await fetchCacheRules(content);
 	const cachePct = (v) => `${Math.round(cache.multipliers[v] * 1000) / 10}%`;
 	const derivedNote =
-		`DERIVED, not read: Alibaba publishes no cache price for this model. The Context Cache doc prices ` +
+		`DERIVED, not read: Alibaba publishes no cache price for this model. The pricing doc prices ` +
 		`explicit caching as a multiplier of the standard input price (hit ${cachePct('cache_read')}, ` +
 		`creation ${cachePct('cache_write')}), and this rate is that multiplier applied to the input price ` +
 		`recorded from the pricing doc on the same day` +
-		(cache.implicitPct
-			? `. Implicit (automatic) caching is billed at ${cache.implicitPct}% of input instead and is not ` +
-				`recorded separately; these rows are the EXPLICIT cache-marker rates`
-			: '') +
 		`. Recheck if either the multiplier or the input price moves.`;
 
 	// Nothing downstream reports a tracked id that silently vanished (four retirements went unseen for
@@ -505,7 +470,7 @@ export async function collect() {
 					);
 				out.prices[variation] = v;
 			}
-		} else if (cache.exceptions.has(model_id)) {
+		} else if (CACHE_EXCEPTIONS.has(model_id)) {
 			// The vendor states this model is NOT on the multiplier and prices it only in an
 			// authenticated console. Publishing the derived number would contradict the source, and
 			// publishing nothing silently would let a consumer re-derive the same wrong number, so the
@@ -517,15 +482,15 @@ export async function collect() {
 				display_name: model_id,
 				source_url: CACHE_SOURCE_URL,
 				message:
-					`${model_id}: Alibaba's Context Cache doc states its cache-hit price is NOT the published ` +
-					`multiplier and gives the rate only in the authenticated Model Studio console, so no ` +
-					`cache_read/cache_write row can be published first-party. Deriving one would contradict ` +
-					`the vendor. This stays unpriced until Alibaba publishes it or we hold a key.`,
+					`${model_id}: Alibaba's Context Cache doc said, until its 2026-12-31 rewrite, that this model ` +
+					`is NOT on the published cache multiplier, and the public docs currently give no rate for it. ` +
+					`No cache row was read this run and none is derived. Any open cache record keeps its last ` +
+					`published value until Alibaba publishes a new one.`,
 			});
 		} else if (cache.supported.has(model_id)) {
 			out.prices.cache_read = round6(prices.input * cache.multipliers.cache_read);
 			out.prices.cache_write = round6(prices.input * cache.multipliers.cache_write);
-			const prov = { confidence: 'inferred', source_url: CACHE_SOURCE_URL, notes: derivedNote };
+			const prov = { confidence: 'inferred', source_url: SOURCE_URL, notes: derivedNote };
 			out.variation_provenance = { cache_read: prov, cache_write: prov };
 		}
 		results.push(out);
