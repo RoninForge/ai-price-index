@@ -49,7 +49,6 @@ const NAME_LINE_RE =
 
 // Every id we publish as current; collect() throws if one is not parsed.
 const TRACKED = new Set([
-	'codestral-25.08',
 	'ministral-3-14b',
 	'ministral-3-3b',
 	'ministral-3-8b',
@@ -67,7 +66,6 @@ const TRACKED = new Set([
 const PAGE_ABSENT = new Map([
 	['mistral-large-3', { retires: '2027-04-30', why: 'deprecated 2026-10-31, replacement Mistral Large 4' }],
 	['mistral-medium-3.5', { retires: '2027-04-30', why: 'deprecated 2026-10-31, replacement Mistral Large 4' }],
-	['codestral-25.08', { retires: '2026-12-31', why: 'deprecated 2026-11-30, no replacement named' }],
 ]);
 
 // Sections that are never per-M-token chat models, with the reason. Any other section is read.

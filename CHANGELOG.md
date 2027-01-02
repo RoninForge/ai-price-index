@@ -6,6 +6,20 @@ and why is auditable. Hand-maintained for now (the export bot cuts the release t
 every price lives in `data/backfill/<provider>.md` and in each record's `source_url` /
 `last_validated_at`.
 
+## Gemini 3.6 and 3.8 Flash promotion ends; Codestral 25.08 retired - 2027-01-02
+
+- `google` gemini-3.6-flash and gemini-3.8-flash: $0.75 -> $1.50 input, $3.75 -> $7.50 output, $0.075 ->
+  $0.15 cached input per 1M tokens, effective 2027-01-01. Google announced the date in 2026 and its
+  pricing page still shows both halves ("$0.75 through December 31, 2026. $1.50 starting January 1, 2027.").
+- The google collector read the first price in such a cell, which is the expired one from the switch date
+  on. It now reads the clause in force on the day of the run. It also reads the over-200k tier of
+  gemini-3.1-pro-preview again, which it had been dropping; those prices are unchanged.
+- `mistral` codestral-25.08: closed at 2026-12-31, its retirement date. No replacement named.
+- The alibaba collector stopped on 2026-12-31, when Alibaba rewrote its Context Cache doc. It now reads the
+  cache multipliers (125% write, 10% hit) from the pricing doc, where they moved. No price changed. The
+  rewrite also dropped the list of models that are not on those multipliers and the published qwen4-max
+  cache table; the listed models stay underived and the qwen4-max rows keep their last published values.
+
 ## New model: Gemini Helium - 2026-12-22
 
 - `google` gemini-helium: $1.50 input / $7.50 output / $0.075 cached input per 1M tokens, effective

@@ -14,7 +14,7 @@
 // row is the header and the "Paid Tier" column is the one we read. Paid cells are one of:
 //   tiered:     "$2.00, prompts <= 200k tokens  $4.00, prompts > 200k tokens"
 //   flat:       "$0.30 (text / image / video) $1.00 (audio)"   (first $ = text input)
-//   dated:      "$2.00 through November 30, 2026. $4.00 starting December 1, 2026."   (first $ = current)
+//   dated:      "$2.00 through November 30, 2026. $4.00 starting December 1, 2026."   (the clause in force today)
 //
 // Mapping (PAID tier, Standard table only, text chat models):
 //   Input price              -> input,      tier2_input when the cell marks a >200k tier
@@ -29,7 +29,7 @@
 // If the document says "deprecat" but no such callout matches, the marker drifted: THROW.
 // Fail loud on any structural drift rather than report partial coverage as success.
 
-import { fetchText } from '../lib.mjs';
+import { fetchText, isIsoDate, today } from '../lib.mjs';
 
 export const PROVIDER = 'google';
 const SOURCE_URL = 'https://aistudio.google.com/docs/pricing';
@@ -65,7 +65,7 @@ const IGNORED_ROW_LABEL_RE = /^(grounding with google|used to improve our produc
 
 function cleanCell(s) {
 	return s
-		.replace(/<[^>]+>/g, ' ')
+		.replace(/<\/?[a-z][^>]*>/gi, ' ') // a bare "<= 200k" is text, not a tag
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.replace(/[*`]/g, '')
 		.replace(/&amp;/g, '&')
@@ -88,12 +88,28 @@ function allPrices(s) {
 	return out;
 }
 
+const DATED_PRICE_RE = /\$\s*[0-9]+(?:\.[0-9]+)?[^$]*?\b(through|starting)\s+([A-Z][a-z]+ \d{1,2}, \d{4})\.?/g;
+
+/** Drop the "$X through DATE" / "$Y starting DATE" clauses that are not in force on `day`. */
+export function inForce(cell, day = today()) {
+	const kept = cell.replace(DATED_PRICE_RE, (clause, word, when) => {
+		const ms = Date.parse(`${when} UTC`);
+		const date = Number.isNaN(ms) ? null : new Date(ms).toISOString().slice(0, 10);
+		if (!isIsoDate(date)) throw new Error(`google collector: unreadable date in price cell "${cell}" - drift.`);
+		return (word === 'through' ? day <= date : day >= date) ? clause : ' ';
+	});
+	if (allPrices(cell).length && !allPrices(kept).length)
+		throw new Error(`google collector: no clause of price cell "${cell}" is in force on ${day}. Refusing to guess.`);
+	return kept;
+}
+
 function slugify(name) {
 	return name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
 /** From a Paid-Tier cell, return { std, tier2 } prices. tier2 only when the cell marks a >200k tier. */
 function parseTierCell(cell) {
+	cell = inForce(cell);
 	const nums = allPrices(cell);
 	if (!nums.length) return null;
 	const std = nums[0];
